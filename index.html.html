@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UX Designer Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(to bottom, #f5e6d3 0%, #e8d5c4 100%);
+            color: #3d3027;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(245, 230, 211, 0.95);
+            padding: 1.5rem 2rem;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #5a4a3a;
+            font-size: 1.1rem;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        nav a:hover {
+            color: #7d9b76;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #7d9b76;
+            transition: width 0.3s;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* Logo Section Styles */
+        .logos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+            margin-top: 3rem;
+        }
+
+        .logo-card {
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 2px solid #d4c5b0;
+            text-align: center;
+        }
+
+        .logo-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .logo-image {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            min-height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid #e8d5c4;
+        }
+
+        .logo-image img {
+            max-width: 100%;
+            max-height: 180px;
+            object-fit: contain;
+        }
+
+        .logo-card h3 {
+            color: #5a4a3a;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .logo-card p {
+            color: #6b5b4a;
+            line-height: 1.6;
+            font-size: 1rem;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 8rem 2rem 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            text-align: center;
+            max-width: 800px;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            color: #5a4a3a;
+            margin-bottom: 1rem;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero .subtitle {
+            font-size: 1.5rem;
+            color: #7d9b76;
+            margin-bottom: 2rem;
+            animation: fadeInUp 1s ease-out 0.2s backwards;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: #5a4a3a;
+            margin-bottom: 2rem;
+            animation: fadeInUp 1s ease-out 0.4s backwards;
+        }
+
+        /* Floating elements */
+        .leaf {
+            position: absolute;
+            opacity: 0.6;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .leaf1 {
+            top: 20%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .leaf2 {
+            top: 60%;
+            right: 15%;
+            animation-delay: 2s;
+        }
+
+        .leaf3 {
+            bottom: 30%;
+            left: 20%;
+            animation-delay: 4s;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-20px) rotate(10deg);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Section Styles */
+        section {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h2 {
+            font-size: 3rem;
+            color: #5a4a3a;
+            margin-bottom: 3rem;
+            text-align: center;
+            position: relative;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: #7d9b76;
+        }
+
+        /* Projects Grid */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .project-card {
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 2px solid #d4c5b0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .project-image {
+            width: 100%;
+            height: 200px;
+            object-fit: contain;
+            border-radius: 15px;
+            margin-bottom: 1.5rem;
+            background: white;
+            padding: 1rem;
+        }
+
+        .project-card h3 {
+            color: #5a4a3a;
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .project-card p {
+            color: #6b5b4a;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+            flex-grow: 1;
+        }
+
+        .project-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .project-link {
+            display: inline-block;
+            padding: 0.6rem 1.2rem;
+            background: #7d9b76;
+            color: white;
+            text-decoration: none;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            transition: background 0.3s;
+        }
+
+        .project-link:hover {
+            background: #6a8566;
+        }
+
+        .project-tag {
+            display: inline-block;
+            background: #7d9b76;
+            color: white;
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin-right: 0.5rem;
+            margin-top: 0.5rem;
+        }
+
+        /* About Section */
+        .about {
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 30px;
+            padding: 3rem;
+            margin: 3rem 0;
+        }
+
+        .about p {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: #5a4a3a;
+            margin-bottom: 1.5rem;
+        }
+
+        .skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .skill-tag {
+            background: #b8a88a;
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 25px;
+            font-size: 1rem;
+        }
+
+        /* Contact Form */
+        .contact-form {
+            max-width: 600px;
+            margin: 3rem auto;
+            background: rgba(255, 255, 255, 0.7);
+            padding: 3rem;
+            border-radius: 20px;
+            border: 2px solid #d4c5b0;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #5a4a3a;
+            font-size: 1.1rem;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #d4c5b0;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.9);
+            font-family: 'Georgia', serif;
+            color: #5a4a3a;
+            font-size: 1rem;
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: #7d9b76;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 150px;
+        }
+
+        button {
+            background: #7d9b76;
+            color: white;
+            padding: 1rem 3rem;
+            border: none;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: background 0.3s, transform 0.2s;
+            font-family: 'Georgia', serif;
+        }
+
+        button:hover {
+            background: #6a8566;
+            transform: scale(1.05);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 2rem;
+            background: rgba(245, 230, 211, 0.8);
+            color: #5a4a3a;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero .subtitle {
+                font-size: 1.2rem;
+            }
+
+            nav ul {
+                gap: 1.5rem;
+            }
+
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+
+            h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#logos">Logos</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <div class="hero" id="home">
+        <div class="leaf leaf1">🍃</div>
+        <div class="leaf leaf2">🌿</div>
+        <div class="leaf leaf3">🍂</div>
+        
+        <div class="hero-content">
+            <h1>Ksenia Gotham</h1>
+            <p class="subtitle">UX Designer & Creative Storyteller</p>
+            <p>Crafting meaningful experiences that blend beauty with purpose. From VR training platforms to mental health apps, I design with empathy and innovation at heart.</p>
+        </div>
+    </div>
+
+    <section id="projects">
+        <h2>Featured Projects</h2>
+        <div class="projects-grid">
+            <div class="project-card">
+                <img src="interviewr-logo.png" alt="InterViewR+ Logo" class="project-image">
+                <h3>InterViewR+</h3>
+                <p>A virtual reality interview training platform revolutionizing practice with AI, eye-tracking, and biofeedback technology. Designed to enhance accessibility and learning outcomes for neurodiverse individuals.</p>
+                <div class="project-links">
+                    <a href="interviewr-poster.pdf" class="project-link" download>📄 View Poster</a>
+                </div>
+                <div>
+                    <span class="project-tag">VR Design</span>
+                    <span class="project-tag">AI Integration</span>
+                    <span class="project-tag">Accessibility</span>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <img src="beebo-logo.png" alt="Beebo App Logo" class="project-image">
+                <h3>Beebo - Mental Health Companion</h3>
+                <p>A mindfulness and emotional regulation app supporting neurodiverse users through self-reflection and gratitude. Features AI-generated journaling prompts and a reward system with custom illustrations.</p>
+                <div class="project-links">
+                    <a href="beebo-presentation.pdf" class="project-link" download>📄 View Case Study</a>
+                </div>
+                <div>
+                    <span class="project-tag">Mobile Design</span>
+                    <span class="project-tag">UX Research</span>
+                    <span class="project-tag">Illustration</span>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <img src="trackli-logo.png" alt="Trackli Logo" class="project-image">
+                <h3>Trackli - Job Application Manager</h3>
+                <p>A comprehensive job tracking platform with AI-powered resume optimization. Built with React, MongoDB, and Gemini API to help students and job seekers organize their search journey.</p>
+                <div class="project-links">
+                    <a href="trackli-presentation.pdf" class="project-link" download>📄 View Presentation</a>
+                </div>
+                <div>
+                    <span class="project-tag">Full Stack</span>
+                    <span class="project-tag">AI/ML</span>
+                    <span class="project-tag">Data Visualization</span>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <img src="spotify-analysis.png" alt="Spotify Norman Door Analysis" class="project-image">
+                <h3>Spotify UX Analysis</h3>
+                <p>Identified critical Norman Door UX issue where users confuse the queue button with lyrics. Proposed design solutions to improve icon clarity and reduce user error.</p>
+                <div class="project-links">
+                    <a href="spotify-norman-door.pdf" class="project-link" download>📄 View Analysis</a>
+                </div>
+                <div>
+                    <span class="project-tag">Heuristic Analysis</span>
+                    <span class="project-tag">UX Audit</span>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <img src="classfinder-analysis.png" alt="WWU ClassFinder" class="project-image">
+                <h3>WWU ClassFinder Redesign</h3>
+                <p>Comprehensive heuristic evaluation using Nielsen's 10 principles. Identified aesthetic, consistency, and visibility issues with concrete improvement recommendations.</p>
+                <div class="project-links">
+                    <a href="classfinder-heuristics.pdf" class="project-link" download>📄 View Report</a>
+                </div>
+                <div>
+                    <span class="project-tag">User Research</span>
+                    <span class="project-tag">Redesign</span>
+                    <span class="project-tag">Education</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="logos">
+        <h2>Logo Design</h2>
+        <div class="logos-grid">
+            <div class="logo-card">
+                <div class="logo-image">
+                    <img src="denny_dolphins_1.png" alt="Denny Dolphins Ultimate - Sports team logo">
+                </div>
+                <h3>Denny Dolphins Ultimate</h3>
+                <p>Dynamic sports team branding with energetic dolphin illustrations and bold typography</p>
+            </div>
+
+            <div class="logo-card">
+                <div class="logo-image">
+                    <img src="denny_star.png" alt="Denny - Minimalist star logo">
+                </div>
+                <h3>Denny</h3>
+                <p>Clean, modern wordmark integrated with abstract star shapes for versatile branding</p>
+            </div>
+
+            <div class="logo-card">
+                <div class="logo-image">
+                    <img src="denny_wave.png" alt="Denny - Ocean wave logo">
+                </div>
+                <h3>Denny Wave</h3>
+                <p>Elegant script design with flowing water elements, perfect for coastal branding</p>
+            </div>
+
+            <div class="logo-card">
+                <div class="logo-image">
+                    <img src="dolphins_poly.png" alt="Dolphins Ultimate - Geometric dolphin">
+                </div>
+                <h3>Dolphins Ultimate</h3>
+                <p>Contemporary low-poly dolphin design bringing a modern geometric aesthetic to sports branding</p>
+            </div>
+
+            <div class="logo-card">
+                <div class="logo-image">
+                    <img src="abstract_design.png" alt="Abstract decorative design">
+                </div>
+                <h3>Abstract Elements</h3>
+                <p>Whimsical illustrated components featuring stars, butterflies, and organic shapes</p>
+            </div>
+
+            <div class="logo-card">
+                <div class="logo-image">
+                    <img src="teacups_honey.png" alt="Teacups & Honey - Bee logo">
+                </div>
+                <h3>Teacups & Honey</h3>
+                <p>Charming cafe branding with hand-drawn bee illustration and classic typography</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="about">
+        <h2>About Me</h2>
+        <div class="about">
+            <p>Hello! I'm Ksenia (Ksusha) Gotham, a UX/UI designer passionate about creating accessible and meaningful digital experiences.</p>
+            
+            <p>My design philosophy centers on empathy, accessibility, and innovation. From developing VR training platforms to crafting mental health apps, I believe technology should enhance human connection and inclusivity, particularly for neurodiverse users.</p>
+            
+            <p>I specialize in user research, wireframing, prototyping, and full-stack design implementation. My work spans VR experiences, mobile applications, and web platforms—always with a focus on solving real problems for real people.</p>
+            
+            <div class="skills">
+                <span class="skill-tag">User Research</span>
+                <span class="skill-tag">Wireframing</span>
+                <span class="skill-tag">Prototyping</span>
+                <span class="skill-tag">Figma</span>
+                <span class="skill-tag">React</span>
+                <span class="skill-tag">VR Design</span>
+                <span class="skill-tag">Accessibility</span>
+                <span class="skill-tag">Heuristic Evaluation</span>
+                <span class="skill-tag">AI Integration</span>
+                <span class="skill-tag">Illustration</span>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2>Let's Connect</h2>
+        <form class="contact-form">
+            <div class="form-group">
+                <label for="name">Name</label>
+                <input type="text" id="name" name="name" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="message">Message</label>
+                <textarea id="message" name="message" required></textarea>
+            </div>
+            
+            <button type="submit">Send Message</button>
+        </form>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 Ksenia Gotham. Designed with care and inspired by nature.</p>
+        <p><a href="https://linkedin.com/in/kseniagotham/" style="color: #5a4a3a; text-decoration: none;">linkedin.com/in/kseniagotham</a></p>
+    </footer>
+
+    <script>
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Form submission
+        document.querySelector('.contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for your message! I\'ll get back to you soon.');
+            this.reset();
+        });
+
+        // Add parallax effect to floating leaves
+        window.addEventListener('scroll', function() {
+            const leaves = document.querySelectorAll('.leaf');
+            const scrolled = window.pageYOffset;
+            
+            leaves.forEach((leaf, index) => {
+                const speed = 0.5 + (index * 0.2);
+                leaf.style.transform = `translateY(${scrolled * speed}px) rotate(${scrolled * 0.1}deg)`;
+            });
+        });
+    </script>
+</body>
+</html>
