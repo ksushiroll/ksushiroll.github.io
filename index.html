@@ -64,14 +64,20 @@
             width: 100%;
         }
 
-        /* Logo Section Styles */
         .logos-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            grid-template-columns: repeat(2, minmax(300px, 1fr));
+            justify-content: center;
             gap: 2.5rem;
             margin-top: 3rem;
         }
 
+        @media (max-width: 768px) {
+         .logos-grid {
+            grid-template-columns: 1fr;
+         }
+        }
+        
         .logo-card {
             background: rgba(255, 255, 255, 0.8);
             border-radius: 20px;
@@ -88,7 +94,7 @@
         }
 
         .logo-image {
-            background: white;
+            background: transparent;
             border-radius: 15px;
             padding: 2rem;
             margin-bottom: 1.5rem;
@@ -101,8 +107,14 @@
 
         .logo-image img {
             max-width: 100%;
-            max-height: 180px;
+            max-height: 400px;
             object-fit: contain;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .logo-image img:hover {
+            transform: scale(1.05);
         }
 
         .logo-card h3 {
@@ -128,43 +140,105 @@
             overflow: hidden;
         }
 
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 30% 40%, rgba(125, 155, 118, 0.15) 0%, transparent 50%),
+                        radial-gradient(circle at 70% 60%, rgba(184, 168, 138, 0.1) 0%, transparent 50%);
+            animation: gradientShift 8s ease-in-out infinite;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.7; transform: scale(1.1); }
+        }
+
         .hero-content {
             text-align: center;
-            max-width: 800px;
+            max-width: 900px;
             z-index: 2;
+            position: relative;
         }
 
         .hero h1 {
-            font-size: 4rem;
+            font-size: 4.5rem;
             color: #5a4a3a;
             margin-bottom: 1rem;
             animation: fadeInUp 1s ease-out;
+            letter-spacing: -1px;
         }
 
         .hero .subtitle {
-            font-size: 1.5rem;
+            font-size: 1.8rem;
             color: #7d9b76;
-            margin-bottom: 2rem;
+            margin-bottom: 2.5rem;
             animation: fadeInUp 1s ease-out 0.2s backwards;
+            font-style: italic;
         }
 
         .hero p {
-            font-size: 1.2rem;
-            line-height: 1.8;
+            font-size: 1.3rem;
+            line-height: 1.9;
             color: #5a4a3a;
-            margin-bottom: 2rem;
+            margin-bottom: 3rem;
             animation: fadeInUp 1s ease-out 0.4s backwards;
+            max-width: 750px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            animation: fadeInUp 1s ease-out 0.6s backwards;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: #7d9b76;
+            color: white;
+            text-decoration: none;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(125, 155, 118, 0.3);
+        }
+
+        .cta-button:hover {
+            background: #6a8566;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(125, 155, 118, 0.4);
+        }
+
+        .cta-button.secondary {
+            background: transparent;
+            border: 2px solid #7d9b76;
+            color: #7d9b76;
+            box-shadow: none;
+        }
+
+        .cta-button.secondary:hover {
+            background: rgba(125, 155, 118, 0.1);
+            transform: translateY(-3px);
         }
 
         /* Floating elements */
         .leaf {
             position: absolute;
-            opacity: 0.6;
+            font-size: 2.5rem;
+            opacity: 0.4;
             animation: float 6s ease-in-out infinite;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1));
         }
 
         .leaf1 {
-            top: 20%;
+            top: 15%;
             left: 10%;
             animation-delay: 0s;
         }
@@ -173,20 +247,38 @@
             top: 60%;
             right: 15%;
             animation-delay: 2s;
+            font-size: 2rem;
         }
 
         .leaf3 {
-            bottom: 30%;
+            bottom: 25%;
             left: 20%;
             animation-delay: 4s;
+            font-size: 3rem;
+        }
+
+        .leaf4 {
+            top: 40%;
+            right: 25%;
+            animation-delay: 1s;
+            font-size: 2.2rem;
+        }
+
+        .leaf5 {
+            bottom: 40%;
+            left: 15%;
+            animation-delay: 3s;
+            font-size: 1.8rem;
         }
 
         @keyframes float {
             0%, 100% {
                 transform: translateY(0) rotate(0deg);
+                opacity: 0.4;
             }
             50% {
-                transform: translateY(-20px) rotate(10deg);
+                transform: translateY(-30px) rotate(15deg);
+                opacity: 0.6;
             }
         }
 
@@ -255,9 +347,8 @@
             width: 100%;
             height: 200px;
             object-fit: contain;
-            border-radius: 15px;
-            margin-bottom: 1.5rem;
-            background: white;
+            border-radius: 0;
+            background: transparent;
             padding: 1rem;
         }
 
@@ -267,17 +358,78 @@
             margin-bottom: 1rem;
         }
 
+        .project-overview {
+            color: #6b5b4a;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+            font-size: 1rem;
+        }
+
+        .project-details {
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .project-section {
+            margin-bottom: 1.2rem;
+        }
+
+        .project-section:last-child {
+            margin-bottom: 0;
+        }
+
+        .project-section h4 {
+            color: #7d9b76;
+            font-size: 1rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .project-section p {
+            color: #5a4a3a;
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        .project-section ul {
+            margin: 0.5rem 0 0 0;
+            padding-left: 1.5rem;
+            color: #5a4a3a;
+        }
+
+        .project-section li {
+            margin-bottom: 0.4rem;
+            line-height: 1.5;
+        }
+
+        .impact-stat {
+            display: inline-block;
+            background: #7d9b76;
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-weight: bold;
+            margin-right: 0.5rem;
+            margin-top: 0.3rem;
+            font-size: 0.9rem;
+        }
+
         .project-card p {
             color: #6b5b4a;
             line-height: 1.6;
             margin-bottom: 1rem;
-            flex-grow: 1;
         }
 
         .project-links {
             display: flex;
             gap: 1rem;
-            margin-top: 1rem;
+            margin-top: auto;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
         }
 
         .project-link {
@@ -289,6 +441,9 @@
             border-radius: 20px;
             font-size: 0.9rem;
             transition: background 0.3s;
+            cursor: pointer;
+            border: none;
+            font-family: 'Georgia', serif;
         }
 
         .project-link:hover {
@@ -306,12 +461,43 @@
             margin-top: 0.5rem;
         }
 
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+        }
+
         /* About Section */
         .about {
             background: rgba(255, 255, 255, 0.5);
             border-radius: 30px;
             padding: 3rem;
             margin: 3rem 0;
+        }
+
+        .about-content {
+            display: flex;
+            gap: 3rem;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .about-image {
+            flex-shrink: 0;
+        }
+
+        .about-image img {
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #7d9b76;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .about-text {
+            flex: 1;
         }
 
         .about p {
@@ -336,63 +522,76 @@
             font-size: 1rem;
         }
 
-        /* Contact Form */
-        .contact-form {
-            max-width: 600px;
+        /* Contact Section */
+        .contact-container {
+            max-width: 700px;
             margin: 3rem auto;
             background: rgba(255, 255, 255, 0.7);
-            padding: 3rem;
-            border-radius: 20px;
-            border: 2px solid #d4c5b0;
-        }
-
-        .form-group {
-            margin-bottom: 1.5rem;
-        }
-
-        label {
-            display: block;
-            margin-bottom: 0.5rem;
-            color: #5a4a3a;
-            font-size: 1.1rem;
-        }
-
-        input, textarea {
-            width: 100%;
-            padding: 1rem;
-            border: 2px solid #d4c5b0;
-            border-radius: 10px;
-            background: rgba(255, 255, 255, 0.9);
-            font-family: 'Georgia', serif;
-            color: #5a4a3a;
-            font-size: 1rem;
-        }
-
-        input:focus, textarea:focus {
-            outline: none;
-            border-color: #7d9b76;
-        }
-
-        textarea {
-            resize: vertical;
-            min-height: 150px;
-        }
-
-        button {
-            background: #7d9b76;
-            color: white;
-            padding: 1rem 3rem;
-            border: none;
+            padding: 4rem 3rem;
             border-radius: 30px;
-            font-size: 1.1rem;
-            cursor: pointer;
-            transition: background 0.3s, transform 0.2s;
-            font-family: 'Georgia', serif;
+            border: 2px solid #d4c5b0;
+            text-align: center;
         }
 
-        button:hover {
-            background: #6a8566;
-            transform: scale(1.05);
+        .contact-intro {
+            font-size: 1.3rem;
+            color: #5a4a3a;
+            margin-bottom: 3rem;
+            line-height: 1.8;
+        }
+
+        .contact-methods {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1.5rem;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.6);
+            border-radius: 20px;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+
+        .contact-item:hover {
+            transform: translateY(-5px);
+            border-color: #7d9b76;
+            box-shadow: 0 8px 20px rgba(125, 155, 118, 0.2);
+        }
+
+        .contact-icon {
+            font-size: 2.5rem;
+            color: #7d9b76;
+        }
+
+        .contact-details {
+            text-align: left;
+        }
+
+        .contact-label {
+            font-size: 0.9rem;
+            color: #7d9b76;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.3rem;
+        }
+
+        .contact-link {
+            font-size: 1.2rem;
+            color: #5a4a3a;
+            text-decoration: none;
+            transition: color 0.3s;
+            word-break: break-all;
+        }
+
+        .contact-link:hover {
+            color: #7d9b76;
         }
 
         /* Footer */
@@ -403,26 +602,323 @@
             color: #5a4a3a;
         }
 
+        footer a {
+            color: #5a4a3a;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        footer a:hover {
+            color: #7d9b76;
+        }
+
+        /* Lightbox Styles */
+        .lightbox {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 10002;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .lightbox.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .lightbox-content {
+            position: relative;
+            max-width: 90%;
+            max-height: 90%;
+            animation: zoomIn 0.3s ease;
+        }
+
+        .lightbox-image {
+            max-width: 100%;
+            max-height: 90vh;
+            object-fit: contain;
+            border-radius: 10px;
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: -40px;
+            right: 0;
+            font-size: 2.5rem;
+            color: white;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 0;
+            line-height: 1;
+            transition: transform 0.2s;
+        }
+
+        .lightbox-close:hover {
+            transform: scale(1.2);
+        }
+
+        .lightbox-caption {
+            color: white;
+            text-align: center;
+            margin-top: 1rem;
+            font-size: 1.2rem;
+        }
+
+        @keyframes zoomIn {
+            from {
+                transform: scale(0.8);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        /* Presentation Modal Styles */
+        .presentation-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 10001;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            overflow-y: auto;
+        }
+
+        .presentation-modal.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .presentation-modal-content {
+            position: relative;
+            width: 90%;
+            max-width: 1100px;
+            max-height: 85vh;
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            animation: slideDown 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+            margin: 2rem auto;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .presentation-modal-close {
+            position: fixed;
+            top: 2rem;
+            right: 2rem;
+            font-size: 2.5rem;
+            color: white;
+            cursor: pointer;
+            background: rgba(0, 0, 0, 0.7);
+            border: none;
+            padding: 0.5rem 1rem;
+            line-height: 1;
+            transition: transform 0.2s;
+            z-index: 10003;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .presentation-modal-close:hover {
+            transform: scale(1.2);
+            background: rgba(0, 0, 0, 0.9);
+        }
+
+        .presentation-modal-title {
+            font-size: 1.8rem;
+            color: #5a4a3a;
+            margin-bottom: 1rem;
+            padding-right: 3rem;
+        }
+
+        .presentation-slides-container {
+            flex-shrink: 0;
+            position: relative;
+            width: 100%;
+            height: 600px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+            margin-bottom: 2rem;
+        }
+
+        .presentation-slides-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .presentation-info {
+            padding: 1rem 0;
+        }
+
         /* Responsive */
+        @media (max-width: 1024px) {
+            .about-content {
+                gap: 2rem;
+            }
+
+            .about-image img {
+                width: 220px;
+                height: 220px;
+            }
+
+            .about p {
+                font-size: 1.1rem;
+            }
+        }
+
         @media (max-width: 768px) {
             .hero h1 {
-                font-size: 2.5rem;
+                font-size: 2.8rem;
             }
 
             .hero .subtitle {
-                font-size: 1.2rem;
+                font-size: 1.3rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            .hero-cta {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .cta-button {
+                width: 100%;
+                max-width: 300px;
             }
 
             nav ul {
                 gap: 1.5rem;
+                font-size: 0.95rem;
             }
 
             .projects-grid {
                 grid-template-columns: 1fr;
             }
 
+            .logos-grid {
+                grid-template-columns: 1fr;
+            }
+
             h2 {
                 font-size: 2rem;
+            }
+
+            .about {
+                padding: 2rem;
+            }
+
+            .about-content {
+                flex-direction: column;
+                text-align: center;
+                gap: 2rem;
+            }
+
+            .about-image img {
+                width: 180px;
+                height: 180px;
+            }
+
+            .about p {
+                font-size: 1.05rem;
+            }
+
+            .skills {
+                justify-content: center;
+            }
+
+            .skill-tag {
+                font-size: 0.9rem;
+                padding: 0.7rem 1.2rem;
+            }
+
+            .contact-item {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .contact-details {
+                text-align: center;
+            }
+
+            .contact-container {
+                padding: 3rem 2rem;
+            }
+
+            .presentation-modal-content {
+                width: 95%;
+                max-height: 90vh;
+                padding: 1.5rem;
+            }
+
+            .presentation-modal-title {
+                font-size: 1.4rem;
+            }
+
+            .presentation-slides-container {
+                height: 400px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .about {
+                padding: 1.5rem;
+            }
+
+            .about-image img {
+                width: 150px;
+                height: 150px;
+                border: 3px solid #7d9b76;
+            }
+
+            .about p {
+                font-size: 1rem;
+                margin-bottom: 1rem;
+            }
+
+            .skill-tag {
+                font-size: 0.85rem;
+                padding: 0.6rem 1rem;
             }
         }
     </style>
@@ -442,11 +938,17 @@
         <div class="leaf leaf1">🍃</div>
         <div class="leaf leaf2">🌿</div>
         <div class="leaf leaf3">🍂</div>
+        <div class="leaf leaf4">🌾</div>
+        <div class="leaf leaf5">🍃</div>
         
         <div class="hero-content">
             <h1>Ksenia Gotham</h1>
             <p class="subtitle">UX Designer & Creative Storyteller</p>
             <p>Crafting meaningful experiences that blend beauty with purpose. From VR training platforms to mental health apps, I design with empathy and innovation at heart.</p>
+            <div class="hero-cta">
+                <a href="#projects" class="cta-button">View My Work</a>
+                <a href="#contact" class="cta-button secondary">Get In Touch</a>
+            </div>
         </div>
     </div>
 
@@ -454,41 +956,14 @@
         <h2>Featured Projects</h2>
         <div class="projects-grid">
             <div class="project-card">
-                <img src="interviewr-logo.png" alt="InterViewR+ Logo" class="project-image">
-                <h3>InterViewR+</h3>
-                <p>A virtual reality interview training platform revolutionizing practice with AI, eye-tracking, and biofeedback technology. Designed to enhance accessibility and learning outcomes for neurodiverse individuals.</p>
-                <div class="project-links">
-                    <a href="interviewr-poster.pdf" class="project-link" download>📄 View Poster</a>
-                </div>
-                <div>
-                    <span class="project-tag">VR Design</span>
-                    <span class="project-tag">AI Integration</span>
-                    <span class="project-tag">Accessibility</span>
-                </div>
-            </div>
-
-            <div class="project-card">
-                <img src="beebo-logo.png" alt="Beebo App Logo" class="project-image">
-                <h3>Beebo - Mental Health Companion</h3>
-                <p>A mindfulness and emotional regulation app supporting neurodiverse users through self-reflection and gratitude. Features AI-generated journaling prompts and a reward system with custom illustrations.</p>
-                <div class="project-links">
-                    <a href="beebo-presentation.pdf" class="project-link" download>📄 View Case Study</a>
-                </div>
-                <div>
-                    <span class="project-tag">Mobile Design</span>
-                    <span class="project-tag">UX Research</span>
-                    <span class="project-tag">Illustration</span>
-                </div>
-            </div>
-
-            <div class="project-card">
-                <img src="trackli-logo.png" alt="Trackli Logo" class="project-image">
                 <h3>Trackli - Job Application Manager</h3>
-                <p>A comprehensive job tracking platform with AI-powered resume optimization. Built with React, MongoDB, and Gemini API to help students and job seekers organize their search journey.</p>
+                <p class="project-overview">A comprehensive job tracking platform with AI-powered resume optimization. Built with React, MongoDB, and Gemini API to help students and job seekers organize their search journey.</p>
+                
                 <div class="project-links">
-                    <a href="trackli-presentation.pdf" class="project-link" download>📄 View Presentation</a>
+                    <button onclick="openPresentation('trackli')" class="project-link">🎬 View Presentation</button>
+                    <button onclick="openFigma('trackli')" class="project-link">🎨 View Figma</button>
                 </div>
-                <div>
+                <div class="project-tags">
                     <span class="project-tag">Full Stack</span>
                     <span class="project-tag">AI/ML</span>
                     <span class="project-tag">Data Visualization</span>
@@ -496,29 +971,61 @@
             </div>
 
             <div class="project-card">
-                <img src="spotify-analysis.png" alt="Spotify Norman Door Analysis" class="project-image">
-                <h3>Spotify UX Analysis</h3>
-                <p>Identified critical Norman Door UX issue where users confuse the queue button with lyrics. Proposed design solutions to improve icon clarity and reduce user error.</p>
+                <h3>Beebo - Mental Health Companion</h3>
+                <p class="project-overview">A mindfulness and emotional regulation app supporting neurodiverse users through self-reflection and gratitude. Features AI-generated journaling prompts and a reward system with custom illustrations.</p>
+                
                 <div class="project-links">
-                    <a href="spotify-norman-door.pdf" class="project-link" download>📄 View Analysis</a>
+                    <button onclick="openPresentation('beebo')" class="project-link">🎬 View Presentation</button>
                 </div>
-                <div>
+                <div class="project-tags">
+                    <span class="project-tag">Mobile Design</span>
+                    <span class="project-tag">UX Research</span>
+                    <span class="project-tag">Illustration</span>
+                </div>
+            </div>
+            
+            <div class="project-card">
+                <h3>InterViewR+</h3>
+                <p class="project-overview">A virtual reality interview training platform revolutionizing practice with AI, eye-tracking, and biofeedback technology. Designed to enhance accessibility and learning outcomes for neurodiverse individuals.</p>
+                
+                <div class="project-links">
+                    <button onclick="openPresentation('interviewr')" class="project-link">📄 View Research Poster</button>
+                </div>
+                <div class="project-tags">
+                    <span class="project-tag">VR Design</span>
+                    <span class="project-tag">AI Integration</span>
+                    <span class="project-tag">Accessibility</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="case-studies">
+        <h2>Case Studies</h2>
+        <div class="projects-grid">
+            <div class="project-card">
+                <h3>Spotify UX Analysis</h3>
+                <p class="project-overview">Identified critical Norman Door UX issue where users confuse the queue button with lyrics. Proposed design solutions to improve icon clarity and reduce user error.</p>
+                
+                <div class="project-links">
+                    <button onclick="openPresentation('spotify')" class="project-link">🎬 View Presentation</button>
+                </div>
+                <div class="project-tags">
                     <span class="project-tag">Heuristic Analysis</span>
                     <span class="project-tag">UX Audit</span>
                 </div>
             </div>
 
             <div class="project-card">
-                <img src="classfinder-analysis.png" alt="WWU ClassFinder" class="project-image">
                 <h3>WWU ClassFinder Redesign</h3>
-                <p>Comprehensive heuristic evaluation using Nielsen's 10 principles. Identified aesthetic, consistency, and visibility issues with concrete improvement recommendations.</p>
+                <p class="project-overview">Comprehensive heuristic evaluation using Nielsen's 10 principles. Identified aesthetic, consistency, and visibility issues with concrete improvement recommendations.</p>
+                
                 <div class="project-links">
-                    <a href="classfinder-heuristics.pdf" class="project-link" download>📄 View Report</a>
+                    <button onclick="openPresentation('wwu')" class="project-link">🎬 View Presentation</button>
                 </div>
-                <div>
+                <div class="project-tags">
                     <span class="project-tag">User Research</span>
                     <span class="project-tag">Redesign</span>
-                    <span class="project-tag">Education</span>
                 </div>
             </div>
         </div>
@@ -529,50 +1036,34 @@
         <div class="logos-grid">
             <div class="logo-card">
                 <div class="logo-image">
-                    <img src="denny_dolphins_1.png" alt="Denny Dolphins Ultimate - Sports team logo">
-                </div>
-                <h3>Denny Dolphins Ultimate</h3>
-                <p>Dynamic sports team branding with energetic dolphin illustrations and bold typography</p>
-            </div>
-
-            <div class="logo-card">
-                <div class="logo-image">
-                    <img src="denny_star.png" alt="Denny - Minimalist star logo">
+                    <img src="assets/denny.png" alt="Denny - Minimalist star logo">
                 </div>
                 <h3>Denny</h3>
-                <p>Clean, modern wordmark integrated with abstract star shapes for versatile branding</p>
+                <p>I designed this while coaching the Denny Middle School ultimate frisbee team. It features a custom dolphin and retro-inspired shapes to give the team a unique, spirited identity.</p>
             </div>
 
             <div class="logo-card">
                 <div class="logo-image">
-                    <img src="denny_wave.png" alt="Denny - Ocean wave logo">
+                    <img src="assets/chaos.png" alt="Abstract decorative design">
                 </div>
-                <h3>Denny Wave</h3>
-                <p>Elegant script design with flowing water elements, perfect for coastal branding</p>
+                <h3>Chaos</h3>
+                <p>Graphic for my college ultimate team's sun hoodies. The design features custom lettering, pixel-style butterflies, and stars, drawing from early 2000s aesthetics.</p>
             </div>
 
             <div class="logo-card">
                 <div class="logo-image">
-                    <img src="dolphins_poly.png" alt="Dolphins Ultimate - Geometric dolphin">
-                </div>
-                <h3>Dolphins Ultimate</h3>
-                <p>Contemporary low-poly dolphin design bringing a modern geometric aesthetic to sports branding</p>
-            </div>
-
-            <div class="logo-card">
-                <div class="logo-image">
-                    <img src="abstract_design.png" alt="Abstract decorative design">
-                </div>
-                <h3>Abstract Elements</h3>
-                <p>Whimsical illustrated components featuring stars, butterflies, and organic shapes</p>
-            </div>
-
-            <div class="logo-card">
-                <div class="logo-image">
-                    <img src="teacups_honey.png" alt="Teacups & Honey - Bee logo">
+                    <img src="assets/sticker.png" alt="Teacups & Honey">
                 </div>
                 <h3>Teacups & Honey</h3>
-                <p>Charming cafe branding with hand-drawn bee illustration and classic typography</p>
+                <p>I designed this logo for a jazz group I played in. We printed stickers, but never got to share them due to COVID-19.</p>
+            </div>
+
+            <div class="logo-card">
+                <div class="logo-image">
+                    <img src="assets/shirt.png" alt="Design of Kaiser Borsari Hall building">
+                </div>
+                <h3>WWU Computer Science</h3>
+                <p>Winner of the T-Shirt design contest featuring the new Kaiser Borsari Hall, with a QR code linking to the official Computer Science Department website.</p>
             </div>
         </div>
     </section>
@@ -580,11 +1071,18 @@
     <section id="about">
         <h2>About Me</h2>
         <div class="about">
-            <p>Hello! I'm Ksenia (Ksusha) Gotham, a UX/UI designer passionate about creating accessible and meaningful digital experiences.</p>
-            
-            <p>My design philosophy centers on empathy, accessibility, and innovation. From developing VR training platforms to crafting mental health apps, I believe technology should enhance human connection and inclusivity, particularly for neurodiverse users.</p>
-            
-            <p>I specialize in user research, wireframing, prototyping, and full-stack design implementation. My work spans VR experiences, mobile applications, and web platforms—always with a focus on solving real problems for real people.</p>
+            <div class="about-content">
+                <div class="about-image">
+                    <img src="assets/pfp.jpg" alt="Ksenia Gotham">
+                </div>
+                <div class="about-text">
+                    <p>Hello! I'm Ksenia, a UX/UI designer passionate about creating accessible and meaningful digital experiences.</p>
+                    
+                    <p>My design philosophy centers on empathy, accessibility, and innovation. From developing VR training platforms to crafting mental health apps, I believe technology should enhance human connection and inclusivity, particularly for neurodiverse users.</p>
+                    
+                    <p>I specialize in user research, wireframing, prototyping, and full-stack design implementation. My work spans VR experiences, mobile applications, and web platforms—always with a focus on solving real problems for real people.</p>
+                </div>
+            </div>
             
             <div class="skills">
                 <span class="skill-tag">User Research</span>
@@ -603,32 +1101,397 @@
 
     <section id="contact">
         <h2>Let's Connect</h2>
-        <form class="contact-form">
-            <div class="form-group">
-                <label for="name">Name</label>
-                <input type="text" id="name" name="name" required>
-            </div>
+        <div class="contact-container">
+            <p class="contact-intro">I'd love to hear from you! Whether you have a project in mind, want to collaborate, or just want to say hello, feel free to reach out.</p>
             
-            <div class="form-group">
-                <label for="email">Email</label>
-                <input type="email" id="email" name="email" required>
+            <div class="contact-methods">
+                <div class="contact-item">
+                    <div class="contact-icon">✉️</div>
+                    <div class="contact-details">
+                        <div class="contact-label">Email</div>
+                        <a href="mailto:kseniagotham@gmail.com" class="contact-link">kseniagotham@gmail.com</a>
+                    </div>
+                </div>
+                
+                <div class="contact-item">
+                    <div class="contact-icon">💼</div>
+                    <div class="contact-details">
+                        <div class="contact-label">Connect with me on LinkedIn</div>
+                        <a href="https://www.linkedin.com/in/ksenia-gotham/" target="_blank" class="contact-link">linkedin.com/in/ksenia-gotham</a>
+                    </div>
+                </div>
             </div>
-            
-            <div class="form-group">
-                <label for="message">Message</label>
-                <textarea id="message" name="message" required></textarea>
-            </div>
-            
-            <button type="submit">Send Message</button>
-        </form>
+        </div>
     </section>
 
     <footer>
         <p>&copy; 2025 Ksenia Gotham. Designed with care and inspired by nature.</p>
-        <p><a href="https://linkedin.com/in/kseniagotham/" style="color: #5a4a3a; text-decoration: none;">linkedin.com/in/kseniagotham</a></p>
     </footer>
 
+    <!-- Lightbox for logos -->
+    <div class="lightbox" id="lightbox">
+        <div class="lightbox-content">
+            <button class="lightbox-close" id="lightbox-close">&times;</button>
+            <img src="" alt="" class="lightbox-image" id="lightbox-img">
+            <div class="lightbox-caption" id="lightbox-caption"></div>
+        </div>
+    </div>
+
+    <!-- Presentation Modals -->
+    <div class="presentation-modal" id="spotify-modal">
+        <div class="presentation-modal-content">
+            <button class="presentation-modal-close" onclick="closePresentation('spotify')">&times;</button>
+            <h2 class="presentation-modal-title">Spotify Norman Door Analysis</h2>
+            <div class="presentation-slides-container">
+                <iframe id="spotify-slides" src="" 
+                        allowfullscreen="true" 
+                        mozallowfullscreen="true" 
+                        webkitallowfullscreen="true">
+                </iframe>
+            </div>
+            <div class="presentation-info">
+                <div class="project-details">
+                    <div class="project-section">
+                        <h4>🎯 Problem Identified</h4>
+                        <p>Users frequently click the queue icon expecting lyrics, creating frustration and breaking their listening flow. This "Norman Door" violates visibility and affordance principles.</p>
+                    </div>
+                    
+                    <div class="project-section">
+                        <h4>🔍 Research Method</h4>
+                        <p>Heuristic evaluation using Nielsen's usability principles, combined with user testing and competitive analysis of music streaming interfaces.</p>
+                    </div>
+                    
+                    <div class="project-section">
+                        <h4>💡 Proposed Solutions</h4>
+                        <ul>
+                            <li>Redesigned icon system with clearer visual metaphors</li>
+                            <li>Added contextual labels for first-time users</li>
+                            <li>Implemented tooltip micro-interactions</li>
+                            <li>Created A/B testing framework for validation</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="presentation-modal" id="wwu-modal">
+        <div class="presentation-modal-content">
+            <button class="presentation-modal-close" onclick="closePresentation('wwu')">&times;</button>
+            <h2 class="presentation-modal-title">WWU ClassFinder Heuristic Evaluation</h2>
+            <div class="presentation-slides-container">
+                <iframe id="wwu-slides" src="" 
+                        allowfullscreen="true" 
+                        mozallowfullscreen="true" 
+                        webkitallowfullscreen="true">
+                </iframe>
+            </div>
+            <div class="presentation-info">
+                <div class="project-details">
+                    <div class="project-section">
+                        <h4>🎯 Problem</h4>
+                        <p>Western Washington University's course registration system frustrated students with poor visibility, inconsistent design patterns, and cluttered information architecture during peak registration periods.</p>
+                    </div>
+                    
+                    <div class="project-section">
+                        <h4>🔍 Evaluation Process</h4>
+                        <p>Systematic heuristic evaluation using Nielsen's 10 usability principles, supplemented by student interviews and task analysis during registration week.</p>
+                    </div>
+                    
+                    <div class="project-section">
+                        <h4>🚨 Key Issues Found</h4>
+                        <ul>
+                            <li><strong>Visibility:</strong> Critical course information buried in nested menus</li>
+                            <li><strong>Consistency:</strong> Inconsistent button styles and navigation patterns</li>
+                            <li><strong>Error Prevention:</strong> No warnings for schedule conflicts</li>
+                            <li><strong>Aesthetic:</strong> Outdated interface reduced trust and usability</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="project-section">
+                        <h4>✨ Design Recommendations</h4>
+                        <ul>
+                            <li>Implemented visual hierarchy for course prerequisites and availability</li>
+                            <li>Created unified design system with consistent components</li>
+                            <li>Added real-time schedule conflict warnings</li>
+                            <li>Modernized interface with accessible color palette</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="presentation-modal" id="beebo-modal">
+        <div class="presentation-modal-content">
+            <button class="presentation-modal-close" onclick="closePresentation('beebo')">&times;</button>
+            <h2 class="presentation-modal-title">Beebo - Mental Health Companion</h2>
+            <div class="presentation-slides-container">
+                <iframe id="beebo-slides" src="" 
+                        allowfullscreen="true" 
+                        mozallowfullscreen="true" 
+                        webkitallowfullscreen="true">
+                </iframe>
+            </div>
+            <div class="presentation-info">
+                <div class="project-details">
+                    <div class="project-section">
+                        <h4>🎯 Problem</h4>
+                        <p>Neurodiverse individuals, particularly those with ADHD and anxiety, struggle with consistent emotional regulation practices due to overwhelming interfaces and lack of engaging feedback.</p>
+                    </div>
+                    
+                    <div class="project-section">
+                        <h4>💡 Solution</h4>
+                        <p>Created a calming, gamified journaling experience with AI-powered prompts, progress visualization, and collectible rewards that celebrate small wins without overwhelming users.</p>
+                    </div>
+                    
+                    <div class="project-section">
+                        <h4>👤 My Role</h4>
+                        <p>UX Designer & Illustrator - User research with neurodiverse community, wireframing, prototyping, custom illustration, accessibility testing</p>
+                    </div>
+                    
+                    <div class="project-section">
+                        <h4>🛠️ Key Features</h4>
+                        <ul>
+                            <li>Gentle AI prompts for emotional check-ins and gratitude</li>
+                            <li>Low-stimulation interface with calming color palette</li>
+                            <li>Reward system with original character illustrations</li>
+                            <li>Progress tracking without pressure or streaks</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="project-section">
+                        <h4>♿ Accessibility Focus</h4>
+                        <p>Designed with neurodiverse users at the center: reduced cognitive load, customizable sensory settings, and no anxiety-inducing timers or streaks.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="presentation-modal" id="trackli-modal">
+        <div class="presentation-modal-content">
+            <button class="presentation-modal-close" onclick="closePresentation('trackli')">&times;</button>
+            <h2 class="presentation-modal-title">Trackli - Job Application Manager</h2>
+            <div class="presentation-slides-container">
+                <iframe id="trackli-slides" src="" 
+                        allowfullscreen="true" 
+                        mozallowfullscreen="true" 
+                        webkitallowfullscreen="true">
+                </iframe>
+            </div>
+            <div class="presentation-info">
+                <div class="project-details">
+                    <div class="project-section">
+                        <h4>🎯 Problem</h4>
+                        <p>College students and recent graduates struggle to manage multiple job applications, losing track of deadlines and opportunities in a chaotic process.</p>
+                    </div>
+                    
+                    <div class="project-section">
+                        <h4>💡 Solution</h4>
+                        <p>Designed an intuitive dashboard that centralizes application tracking, provides AI-powered resume tailoring, and visualizes job search progress through interactive analytics.</p>
+                    </div>
+                    
+                    <div class="project-section">
+                        <h4>👤 My Role</h4>
+                        <p>Lead UX/UI Designer & Full-Stack Developer - User research, wireframing, prototyping, visual design, and front-end implementation</p>
+                    </div>
+                    
+                    <div class="project-section">
+                        <h4>🛠️ Key Features</h4>
+                        <ul>
+                            <li>AI-powered resume optimization using Gemini API</li>
+                            <li>Visual data dashboard with application status tracking</li>
+                            <li>Deadline reminders and interview preparation tools</li>
+                            <li>Company research database integration</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="presentation-modal" id="interviewr-modal">
+        <div class="presentation-modal-content">
+            <button class="presentation-modal-close" onclick="closePresentation('interviewr')">&times;</button>
+            <h2 class="presentation-modal-title">InterViewR+ - VR Interview Training Platform</h2>
+            <div class="presentation-slides-container" style="height: auto; padding: 2rem; background: white;">
+                <img id="interviewr-poster" src="assets/interviewr.png" alt="InterViewR+ Research Poster" 
+                     style="width: 100%; height: auto; cursor: zoom-in; border-radius: 10px;"
+                     onclick="openPosterZoom()">
+                <p style="text-align: center; color: #7d9b76; margin-top: 1rem; font-style: italic;">Click image to zoom</p>
+            </div>
+            <div class="presentation-info">
+                <div class="project-details">
+                    <div class="project-section">
+                        <h4>🎯 Problem</h4>
+                        <p>Traditional interview preparation lacks realistic practice environments and personalized feedback, particularly failing to support neurodiverse job seekers who need safe spaces to practice social interactions.</p>
+                    </div>
+                    
+                    <div class="project-section">
+                        <h4>💡 Solution</h4>
+                        <p>Designed an immersive VR training system that provides realistic interview scenarios with real-time AI coaching, biometric feedback, and customizable difficulty levels for inclusive learning.</p>
+                    </div>
+                    
+                    <div class="project-section">
+                        <h4>👤 My Role</h4>
+                        <p>VR UX Designer - User research, VR interaction design, accessibility consulting, usability testing with neurodiverse participants</p>
+                    </div>
+                    
+                    <div class="project-section">
+                        <h4>🛠️ Key Features</h4>
+                        <ul>
+                            <li>AI-powered interview scenarios with adaptive difficulty</li>
+                            <li>Eye-tracking and biofeedback for anxiety management</li>
+                            <li>Post-session analysis with actionable improvement tips</li>
+                            <li>Sensory customization for neurodiverse comfort</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="project-section">
+                        <h4>🎓 Research Impact</h4>
+                        <p>Collaboration with Western Washington University Human-Computer Interaction Lab. Research findings explored how VR training can reduce interview anxiety for neurodiverse users.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Figma Confirmation Modal -->
+    <div class="presentation-modal" id="figma-confirm-modal">
+        <div class="presentation-modal-content" style="height: auto; max-width: 600px;">
+            <button class="presentation-modal-close" onclick="closeFigmaConfirm()">&times;</button>
+            <h2 class="presentation-modal-title">Open Figma Design</h2>
+            <div style="padding: 2rem 0;">
+                <p style="font-size: 1.2rem; color: #5a4a3a; margin-bottom: 2rem; line-height: 1.6;">
+                    You're about to open the interactive Figma design file in a new tab. You'll be able to explore the full design, prototypes, and components.
+                </p>
+                <div style="display: flex; gap: 1rem; justify-content: center;">
+                    <button onclick="confirmFigmaOpen()" class="project-link" style="padding: 1rem 2rem; font-size: 1.1rem;">
+                        ✓ Open Figma
+                    </button>
+                    <button onclick="closeFigmaConfirm()" class="project-link" style="padding: 1rem 2rem; font-size: 1.1rem; background: #b8a88a;">
+                        Cancel
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <script>
+        // Presentation URLs
+        const presentationUrls = {
+            spotify: 'https://docs.google.com/presentation/d/e/2PACX-1vSqvJoIGL2JAtwMox-eRDtLA2lSQoz-fAgtoWiE2tBE3Rfl_0tduJ5HlexF5rIztJAUvz_-jVXhNC0v/embed?start=false&loop=false&delayms=3000',
+            wwu: 'https://docs.google.com/presentation/d/e/2PACX-1vRzlco1t7okRJuFzoFxrDy5cO446L_C5r2aI5OGz-5nYLjHUpN27C6l8NF7_UYl-x8RFbDvOrM_HHhs/embed?start=false&loop=false&delayms=3000',
+            beebo: 'https://docs.google.com/presentation/d/e/2PACX-1vRJW9tIJkUzBurOK3UnpNUSd5hVKgsmrFo-1EqjojtNL3XVkfcxXT0f5n-EZj1oS_Fpej-JqYgy0FWS/embed?start=false&loop=false&delayms=3000',
+            trackli: 'https://www.canva.com/design/DAGv487XYto/V41SSPvRDGRuTidpFl2F0Q/view?embed'
+        };
+
+        // Figma URLs
+        const figmaUrls = {
+            trackli: 'https://www.figma.com/design/DvJtybdb9UUZzBcDQic21J/Trackli--CLean-?node-id=0-1&t=r2iKRsNBlVXFjpW8-1'
+        };
+
+        let currentFigmaUrl = '';
+
+        // Open poster zoom in lightbox
+        function openPosterZoom() {
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImg = document.getElementById('lightbox-img');
+            const lightboxCaption = document.getElementById('lightbox-caption');
+            
+            lightboxImg.src = document.getElementById('interviewr-poster').src;
+            lightboxImg.alt = 'InterViewR+ Research Poster';
+            lightboxCaption.textContent = 'InterViewR+ Research Poster - Click outside to close';
+            
+            lightbox.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        // Open Figma confirmation
+        function openFigma(project) {
+            currentFigmaUrl = figmaUrls[project];
+            const modal = document.getElementById('figma-confirm-modal');
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        // Confirm and open Figma in new tab
+        function confirmFigmaOpen() {
+            window.open(currentFigmaUrl, '_blank');
+            closeFigmaConfirm();
+        }
+
+        // Close Figma confirmation
+        function closeFigmaConfirm() {
+            const modal = document.getElementById('figma-confirm-modal');
+            modal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+            currentFigmaUrl = '';
+        }
+
+        // Open presentation modal
+        function openPresentation(type) {
+            const modal = document.getElementById(`${type}-modal`);
+            
+            // For presentations with iframes, load the content
+            const iframe = document.getElementById(`${type}-slides`);
+            if (iframe && presentationUrls[type]) {
+                iframe.src = presentationUrls[type];
+            }
+            
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        // Close presentation modal
+        function closePresentation(type) {
+            const modal = document.getElementById(`${type}-modal`);
+            const iframe = document.getElementById(`${type}-slides`);
+            
+            modal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+            // Stop the iframe to save resources
+            iframe.src = '';
+        }
+
+        // Close presentation modals on outside click
+        document.querySelectorAll('.presentation-modal').forEach(modal => {
+            modal.addEventListener('click', function(e) {
+                if (e.target === modal) {
+                    const type = modal.id.replace('-modal', '');
+                    closePresentation(type);
+                }
+            });
+        });
+
+        // Close presentation modals on Escape key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                document.querySelectorAll('.presentation-modal.active').forEach(modal => {
+                    const type = modal.id.replace('-modal', '');
+                    if (modal.id === 'figma-confirm-modal') {
+                        closeFigmaConfirm();
+                    } else {
+                        closePresentation(type);
+                    }
+                });
+            }
+        });
+
+        // Close Figma confirm on outside click
+        document.getElementById('figma-confirm-modal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeFigmaConfirm();
+            }
+        });
+
+        // Get lightbox elements
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightbox-img');
+        const lightboxCaption = document.getElementById('lightbox-caption');
+        const lightboxClose = document.getElementById('lightbox-close');
+
         // Smooth scrolling
         document.querySelectorAll('a[href^="#"]').forEach(anchor => {
             anchor.addEventListener('click', function (e) {
@@ -643,11 +1506,43 @@
             });
         });
 
-        // Form submission
-        document.querySelector('.contact-form').addEventListener('submit', function(e) {
-            e.preventDefault();
-            alert('Thank you for your message! I\'ll get back to you soon.');
-            this.reset();
+        // Logo image click handler
+        document.querySelectorAll('.logo-image img').forEach(img => {
+            img.addEventListener('click', function() {
+                // Open lightbox with the clicked image
+                lightbox.classList.add('active');
+                lightboxImg.src = this.src;
+                lightboxImg.alt = this.alt;
+                
+                // Get caption from the logo card
+                const logoCard = this.closest('.logo-card');
+                const title = logoCard.querySelector('h3').textContent;
+                lightboxCaption.textContent = title;
+                
+                document.body.style.overflow = 'hidden';
+            });
+        });
+
+        // Close lightbox when clicking the close button
+        lightboxClose.addEventListener('click', function() {
+            lightbox.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        });
+
+        // Close lightbox when clicking outside the image
+        lightbox.addEventListener('click', function(e) {
+            if (e.target === lightbox) {
+                lightbox.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+        });
+
+        // Close lightbox with Escape key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && lightbox.classList.contains('active')) {
+                lightbox.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
         });
 
         // Add parallax effect to floating leaves
@@ -656,7 +1551,7 @@
             const scrolled = window.pageYOffset;
             
             leaves.forEach((leaf, index) => {
-                const speed = 0.5 + (index * 0.2);
+                const speed = 0.5 + (index * 0.15);
                 leaf.style.transform = `translateY(${scrolled * speed}px) rotate(${scrolled * 0.1}deg)`;
             });
         });
