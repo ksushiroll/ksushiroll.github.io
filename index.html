@@ -1131,6 +1131,7 @@
         </div>
     </section>
 
+    <!-- CONTACT SECTION -->
     <section id="contact">
         <h2>Let's Connect</h2>
         <div class="contact-container">
@@ -1141,20 +1142,91 @@
                     <div class="contact-icon">✉️</div>
                     <div class="contact-details">
                         <div class="contact-label">Email</div>
-                        <a href="mailto:kseniagotham@gmail.com" class="contact-link">kseniagotham@gmail.com</a>
+                        <a href="mailto:kseniagotham@gmail.com" class="contact-link">Send me an email</a>
                     </div>
                 </div>
                 
                 <div class="contact-item">
                     <div class="contact-icon">💼</div>
                     <div class="contact-details">
-                        <div class="contact-label">Connect with me on LinkedIn</div>
-                        <a href="https://www.linkedin.com/in/ksenia-gotham/" target="_blank" class="contact-link">linkedin.com/in/ksenia-gotham</a>
+                        <div class="contact-label">LinkedIn</div>
+                        <a href="https://www.linkedin.com/in/ksenia-gotham/" target="_blank" class="contact-link">Connect with me</a>
+                    </div>
+                </div>
+
+                <div class="contact-item">
+                    <div class="contact-icon">📄</div>
+                    <div class="contact-details">
+                        <div class="contact-label">Resume</div>
+                        <button onclick="openResumeDownload()" class="contact-link" style="background: none; border: none; cursor: pointer; font-family: 'Georgia', serif;">Download my resume</button>
                     </div>
                 </div>
             </div>
         </div>
     </section>
+
+    <div class="presentation-modal" id="resume-confirm-modal">
+        <div class="presentation-modal-content" style="height: auto; max-width: 600px;">
+            <button class="presentation-modal-close" onclick="closeResumeDownload()">&times;</button>
+            <h2 class="presentation-modal-title">Download Resume</h2>
+            <div style="padding: 2rem 0;">
+                <p style="font-size: 1.2rem; color: #5a4a3a; margin-bottom: 2rem; line-height: 1.6;">
+                    You're about to download Ksenia Gotham's resume. The PDF will be saved to your downloads folder.
+                </p>
+                <div style="display: flex; gap: 1rem; justify-content: center;">
+                    <button onclick="confirmResumeDownload()" class="project-link" style="padding: 1rem 2rem; font-size: 1.1rem;">
+                        📥 Download Resume
+                    </button>
+                    <button onclick="closeResumeDownload()" class="project-link" style="padding: 1rem 2rem; font-size: 1.1rem; background: #b8a88a;">
+                        Cancel
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <script>
+        // Resume download functions
+        function openResumeDownload() {
+            const modal = document.getElementById('resume-confirm-modal');
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function confirmResumeDownload() {
+            // Replace 'assets/Ksenia_Gotham_Resume.pdf' with the actual path to your resume file
+            const link = document.createElement('a');
+            link.href = 'assets/kseniagothamresume.pdf';
+            link.download = 'Ksenia_Gotham_Resume.pdf';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            closeResumeDownload();
+        }
+
+        function closeResumeDownload() {
+            const modal = document.getElementById('resume-confirm-modal');
+            modal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Close resume confirm on outside click
+        document.getElementById('resume-confirm-modal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeResumeDownload();
+            }
+        });
+
+        // Add this to the existing Escape key handler in your script
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                if (document.getElementById('resume-confirm-modal').classList.contains('active')) {
+                    closeResumeDownload();
+                }
+            }
+        });
+    </script>
 
     <footer>
         <p>&copy; 2025 Ksenia Gotham. Designed with care and inspired by nature.</p>
