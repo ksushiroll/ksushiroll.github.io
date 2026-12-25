@@ -1,1680 +1,572 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ksenia Gotham</title>
-
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://yourwebsite.com/">
-    <meta property="og:title" content="Ksenia Gotham - UX Designer & Creative Storyteller">
-    <meta property="og:description" content="Crafting meaningful experiences that blend beauty with purpose. From VR training platforms to mental health apps, I design with empathy and innovation at heart.">
-    <meta property="og:image" content="https://ksushiroll.github.io/assets/pfp.jpg">
-    <meta property="og:image:width" content="1200">
-    <meta property="og:image:height" content="630">
-    
-    <!-- Twitter Card -->
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:url" content="https://yourwebsite.com/">
-    <meta name="twitter:title" content="Ksenia Gotham - UX Designer & Creative Storyteller">
-    <meta name="twitter:description" content="Crafting meaningful experiences that blend beauty with purpose. From VR training platforms to mental health apps, I design with empathy and innovation at heart.">
-    <meta name="twitter:image" content="https://ksushiroll.github.io/assets/pfp.jpg">
-    
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Georgia', serif;
-            background: linear-gradient(to bottom, #f5e6d3 0%, #e8d5c4 100%);
-            color: #3d3027;
-            overflow-x: hidden;
-        }
-
-        /* Navigation */
-        nav {
-            position: fixed;
-            top: 0;
-            width: 100%;
-            background: rgba(245, 230, 211, 0.95);
-            padding: 1.5rem 2rem;
-            z-index: 1000;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-            backdrop-filter: blur(10px);
-        }
-
-        nav ul {
-            list-style: none;
-            display: flex;
-            justify-content: center;
-            gap: 3rem;
-        }
-
-        nav a {
-            text-decoration: none;
-            color: #5a4a3a;
-            font-size: 1.1rem;
-            transition: color 0.3s;
-            position: relative;
-        }
-
-        nav a:hover {
-            color: #7d9b76;
-        }
-
-        nav a::after {
-            content: '';
-            position: absolute;
-            bottom: -5px;
-            left: 0;
-            width: 0;
-            height: 2px;
-            background: #7d9b76;
-            transition: width 0.3s;
-        }
-
-        nav a:hover::after {
-            width: 100%;
-        }
-
-        .logos-grid {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(300px, 1fr));
-            justify-content: center;
-            gap: 2.5rem;
-            margin-top: 3rem;
-        }
-
-        @media (max-width: 768px) {
-         .logos-grid {
-            grid-template-columns: 1fr;
-         }
-        }
-        
-        .logo-card {
-            background: rgba(255, 255, 255, 0.8);
-            border-radius: 20px;
-            padding: 2rem;
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
-            transition: transform 0.3s, box-shadow 0.3s;
-            border: 2px solid #d4c5b0;
-            text-align: center;
-        }
-
-        .logo-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
-        }
-
-        .logo-image {
-            background: transparent;
-            border-radius: 15px;
-            padding: 2rem;
-            margin-bottom: 1.5rem;
-            min-height: 200px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border: 1px solid #e8d5c4;
-        }
-
-        .logo-image img {
-            max-width: 100%;
-            max-height: 400px;
-            object-fit: contain;
-            cursor: pointer;
-            transition: transform 0.2s;
-        }
-
-        .logo-image img:hover {
-            transform: scale(1.05);
-        }
-
-        .logo-card h3 {
-            color: #5a4a3a;
-            font-size: 1.5rem;
-            margin-bottom: 1rem;
-        }
-
-        .logo-card p {
-            color: #6b5b4a;
-            line-height: 1.6;
-            font-size: 1rem;
-        }
-
-        /* Hero Section */
-        .hero {
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 8rem 2rem 4rem;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .hero::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: radial-gradient(circle at 30% 40%, rgba(125, 155, 118, 0.15) 0%, transparent 50%),
-                        radial-gradient(circle at 70% 60%, rgba(184, 168, 138, 0.1) 0%, transparent 50%);
-            animation: gradientShift 8s ease-in-out infinite;
-        }
-
-        @keyframes gradientShift {
-            0%, 100% { opacity: 1; transform: scale(1); }
-            50% { opacity: 0.7; transform: scale(1.1); }
-        }
-
-        .hero-content {
-            text-align: center;
-            max-width: 900px;
-            z-index: 2;
-            position: relative;
-        }
-
-        .hero h1 {
-            font-size: 4.5rem;
-            color: #5a4a3a;
-            margin-bottom: 1rem;
-            animation: fadeInUp 1s ease-out;
-            letter-spacing: -1px;
-        }
-
-        .hero .subtitle {
-            font-size: 1.8rem;
-            color: #7d9b76;
-            margin-bottom: 2.5rem;
-            animation: fadeInUp 1s ease-out 0.2s backwards;
-            font-style: italic;
-        }
-
-        .hero p {
-            font-size: 1.3rem;
-            line-height: 1.9;
-            color: #5a4a3a;
-            margin-bottom: 3rem;
-            animation: fadeInUp 1s ease-out 0.4s backwards;
-            max-width: 750px;
-            margin-left: auto;
-            margin-right: auto;
-        }
-
-        .hero-cta {
-            display: flex;
-            gap: 1.5rem;
-            justify-content: center;
-            animation: fadeInUp 1s ease-out 0.6s backwards;
-        }
-
-        .cta-button {
-            display: inline-block;
-            padding: 1rem 2.5rem;
-            background: #7d9b76;
-            color: white;
-            text-decoration: none;
-            border-radius: 30px;
-            font-size: 1.1rem;
-            transition: all 0.3s;
-            box-shadow: 0 4px 15px rgba(125, 155, 118, 0.3);
-        }
-
-        .cta-button:hover {
-            background: #6a8566;
-            transform: translateY(-3px);
-            box-shadow: 0 6px 20px rgba(125, 155, 118, 0.4);
-        }
-
-        .cta-button.secondary {
-            background: transparent;
-            border: 2px solid #7d9b76;
-            color: #7d9b76;
-            box-shadow: none;
-        }
-
-        .cta-button.secondary:hover {
-            background: rgba(125, 155, 118, 0.1);
-            transform: translateY(-3px);
-        }
-
-        /* Floating elements */
-        .leaf {
-            position: absolute;
-            font-size: 2.5rem;
-            opacity: 0.4;
-            animation: float 6s ease-in-out infinite;
-            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1));
-        }
-
-        .leaf1 {
-            top: 15%;
-            left: 10%;
-            animation-delay: 0s;
-        }
-
-        .leaf2 {
-            top: 60%;
-            right: 15%;
-            animation-delay: 2s;
-            font-size: 2rem;
-        }
-
-        .leaf3 {
-            bottom: 25%;
-            left: 20%;
-            animation-delay: 4s;
-            font-size: 3rem;
-        }
-
-        .leaf4 {
-            top: 40%;
-            right: 25%;
-            animation-delay: 1s;
-            font-size: 2.2rem;
-        }
-
-        .leaf5 {
-            bottom: 40%;
-            left: 15%;
-            animation-delay: 3s;
-            font-size: 1.8rem;
-        }
-
-        @keyframes float {
-            0%, 100% {
-                transform: translateY(0) rotate(0deg);
-                opacity: 0.4;
-            }
-            50% {
-                transform: translateY(-30px) rotate(15deg);
-                opacity: 0.6;
-            }
-        }
-
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        /* Section Styles */
-        section {
-            padding: 5rem 2rem;
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        h2 {
-            font-size: 3rem;
-            color: #5a4a3a;
-            margin-bottom: 3rem;
-            text-align: center;
-            position: relative;
-        }
-
-        h2::after {
-            content: '';
-            position: absolute;
-            bottom: -10px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 80px;
-            height: 3px;
-            background: #7d9b76;
-        }
-
-        /* Projects Grid */
-        .projects-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-            gap: 2rem;
-            margin-top: 3rem;
-        }
-
-        .project-card {
-            background: rgba(255, 255, 255, 0.7);
-            border-radius: 20px;
-            padding: 2rem;
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
-            transition: transform 0.3s, box-shadow 0.3s;
-            border: 2px solid #d4c5b0;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .project-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
-        }
-
-        .project-image {
-            width: 100%;
-            height: 200px;
-            object-fit: contain;
-            border-radius: 0;
-            background: transparent;
-            padding: 1rem;
-        }
-
-        .project-card h3 {
-            color: #5a4a3a;
-            font-size: 1.8rem;
-            margin-bottom: 1rem;
-        }
-
-        .project-overview {
-            color: #6b5b4a;
-            line-height: 1.6;
-            margin-bottom: 1.5rem;
-            font-size: 1rem;
-        }
-
-        .project-details {
-            background: rgba(255, 255, 255, 0.5);
-            border-radius: 15px;
-            padding: 1.5rem;
-            margin-bottom: 1.5rem;
-        }
-
-        .project-section {
-            margin-bottom: 1.2rem;
-        }
-
-        .project-section:last-child {
-            margin-bottom: 0;
-        }
-
-        .project-section h4 {
-            color: #7d9b76;
-            font-size: 1rem;
-            font-weight: bold;
-            margin-bottom: 0.5rem;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-
-        .project-section p {
-            color: #5a4a3a;
-            line-height: 1.6;
-            margin: 0;
-        }
-
-        .project-section ul {
-            margin: 0.5rem 0 0 0;
-            padding-left: 1.5rem;
-            color: #5a4a3a;
-        }
-
-        .project-section li {
-            margin-bottom: 0.4rem;
-            line-height: 1.5;
-        }
-
-        .impact-stat {
-            display: inline-block;
-            background: #7d9b76;
-            color: white;
-            padding: 0.3rem 0.8rem;
-            border-radius: 15px;
-            font-weight: bold;
-            margin-right: 0.5rem;
-            margin-top: 0.3rem;
-            font-size: 0.9rem;
-        }
-
-        .project-card p {
-            color: #6b5b4a;
-            line-height: 1.6;
-            margin-bottom: 1rem;
-        }
-
-        .project-links {
-            display: flex;
-            gap: 1rem;
-            margin-top: auto;
-            margin-bottom: 1rem;
-            flex-wrap: wrap;
-        }
-
-        .project-link {
-            display: inline-block;
-            padding: 0.6rem 1.2rem;
-            background: #7d9b76;
-            color: white;
-            text-decoration: none;
-            border-radius: 20px;
-            font-size: 0.9rem;
-            transition: background 0.3s;
-            cursor: pointer;
-            border: none;
-            font-family: 'Georgia', serif;
-        }
-
-        .project-link:hover {
-            background: #6a8566;
-        }
-
-        .project-tag {
-            display: inline-block;
-            color: #5a4a3a;
-            padding: 0.4rem 1rem;
-            border-radius: 20px;
-            font-size: 0.9rem;
-            margin-right: 0.5rem;
-            margin-top: 0.5rem;
-        }
-
-        .project-tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.5rem;
-            margin-top: 0.5rem;
-        }
-
-        /* About Section */
-        .about {
-            background: rgba(255, 255, 255, 0.5);
-            border-radius: 30px;
-            padding: 3rem;
-            margin: 3rem 0;
-        }
-
-        .about-content {
-            display: flex;
-            gap: 3rem;
-            align-items: center;
-            margin-bottom: 2rem;
-        }
-
-        .about-image {
-            flex-shrink: 0;
-        }
-
-        .about-image img {
-            width: 250px;
-            height: 250px;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 4px solid #7d9b76;
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
-        }
-
-        .about-text {
-            flex: 1;
-        }
-
-        .about p {
-            font-size: 1.2rem;
-            line-height: 1.8;
-            color: #5a4a3a;
-            margin-bottom: 1.5rem;
-        }
-
-        .skills {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 1rem;
-            margin-top: 2rem;
-        }
-
-        .skill-tag {
-            background: #b8a88a;
-            color: white;
-            padding: 0.8rem 1.5rem;
-            border-radius: 25px;
-            font-size: 1rem;
-        }
-
-        /* Contact Section */
-        .contact-container {
-            max-width: 700px;
-            margin: 3rem auto;
-            background: rgba(255, 255, 255, 0.7);
-            padding: 4rem 3rem;
-            border-radius: 30px;
-            border: 2px solid #d4c5b0;
-            text-align: center;
-        }
-
-        .contact-intro {
-            font-size: 1.3rem;
-            color: #5a4a3a;
-            margin-bottom: 3rem;
-            line-height: 1.8;
-        }
-
-        .contact-methods {
-            display: flex;
-            flex-direction: column;
-            gap: 2rem;
-            margin-bottom: 3rem;
-        }
-
-        .contact-item {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 1.5rem;
-            padding: 2rem;
-            background: rgba(255, 255, 255, 0.6);
-            border-radius: 20px;
-            transition: all 0.3s;
-            border: 2px solid transparent;
-        }
-
-        .contact-item:hover {
-            transform: translateY(-5px);
-            border-color: #7d9b76;
-            box-shadow: 0 8px 20px rgba(125, 155, 118, 0.2);
-        }
-
-        .contact-icon {
-            font-size: 2.5rem;
-            color: #7d9b76;
-        }
-
-        .contact-details {
-            text-align: left;
-        }
-
-        .contact-label {
-            font-size: 0.9rem;
-            color: #7d9b76;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            margin-bottom: 0.3rem;
-        }
-
-        .contact-link {
-            font-size: 1.2rem;
-            color: #5a4a3a;
-            text-decoration: none;
-            transition: color 0.3s;
-            word-break: break-all;
-        }
-
-        .contact-link:hover {
-            color: #7d9b76;
-        }
-
-        /* Footer */
-        footer {
-            text-align: center;
-            padding: 2rem;
-            background: rgba(245, 230, 211, 0.8);
-            color: #5a4a3a;
-        }
-
-        footer a {
-            color: #5a4a3a;
-            text-decoration: none;
-            transition: color 0.3s;
-        }
-
-        footer a:hover {
-            color: #7d9b76;
-        }
-
-        /* Lightbox Styles */
-        .lightbox {
-            display: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.95);
-            z-index: 10002;
-            justify-content: center;
-            align-items: center;
-            opacity: 0;
-            transition: opacity 0.3s ease;
-        }
-
-        .lightbox.active {
-            display: flex;
-            opacity: 1;
-        }
-
-        .lightbox-content {
-            position: relative;
-            max-width: 90%;
-            max-height: 90%;
-            animation: zoomIn 0.3s ease;
-        }
-
-        .lightbox-image {
-            max-width: 100%;
-            max-height: 90vh;
-            object-fit: contain;
-            border-radius: 10px;
-        }
-
-        .lightbox-close {
-            position: absolute;
-            top: -40px;
-            right: 0;
-            font-size: 2.5rem;
-            color: white;
-            cursor: pointer;
-            background: none;
-            border: none;
-            padding: 0;
-            line-height: 1;
-            transition: transform 0.2s;
-        }
-
-        .lightbox-close:hover {
-            transform: scale(1.2);
-        }
-
-        .lightbox-caption {
-            color: white;
-            text-align: center;
-            margin-top: 1rem;
-            font-size: 1.2rem;
-        }
-
-        @keyframes zoomIn {
-            from {
-                transform: scale(0.8);
-                opacity: 0;
-            }
-            to {
-                transform: scale(1);
-                opacity: 1;
-            }
-        }
-
-        /* Presentation Modal Styles */
-        .presentation-modal {
-            display: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.95);
-            z-index: 10001;
-            justify-content: center;
-            align-items: center;
-            opacity: 0;
-            transition: opacity 0.3s ease;
-            overflow-y: auto;
-        }
-
-        .presentation-modal.active {
-            display: flex;
-            opacity: 1;
-        }
-
-        .presentation-modal-content {
-            position: relative;
-            width: 90%;
-            max-width: 1100px;
-            max-height: 85vh;
-            background: white;
-            border-radius: 15px;
-            padding: 2rem;
-            animation: slideDown 0.3s ease;
-            display: flex;
-            flex-direction: column;
-            overflow-y: auto;
-            margin: 2rem auto;
-        }
-
-        @keyframes slideDown {
-            from {
-                transform: translateY(-50px);
-                opacity: 0;
-            }
-            to {
-                transform: translateY(0);
-                opacity: 1;
-            }
-        }
-
-        .presentation-modal-close {
-            position: fixed;
-            top: 2rem;
-            right: 2rem;
-            font-size: 2.5rem;
-            color: white;
-            cursor: pointer;
-            background: rgba(0, 0, 0, 0.7);
-            border: none;
-            padding: 0.5rem 1rem;
-            line-height: 1;
-            transition: transform 0.2s;
-            z-index: 10003;
-            border-radius: 50%;
-            width: 50px;
-            height: 50px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .presentation-modal-close:hover {
-            transform: scale(1.2);
-            background: rgba(0, 0, 0, 0.9);
-        }
-
-        .presentation-modal-title {
-            font-size: 1.8rem;
-            color: #5a4a3a;
-            margin-bottom: 1rem;
-            padding-right: 3rem;
-        }
-
-        .presentation-slides-container {
-            flex-shrink: 0;
-            position: relative;
-            width: 100%;
-            height: 600px;
-            border-radius: 10px;
-            overflow: hidden;
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
-            margin-bottom: 2rem;
-        }
-
-        .presentation-slides-container iframe {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            border: none;
-        }
-
-        .presentation-info {
-            padding: 1rem 0;
-        }
-
-        /* Responsive */
-        @media (max-width: 1024px) {
-            .about-content {
-                gap: 2rem;
-            }
-
-            .about-image img {
-                width: 220px;
-                height: 220px;
-            }
-
-            .about p {
-                font-size: 1.1rem;
-            }
-        }
-
-        @media (max-width: 768px) {
-            .hero h1 {
-                font-size: 2.8rem;
-            }
-
-            .hero .subtitle {
-                font-size: 1.3rem;
-            }
-
-            .hero p {
-                font-size: 1.1rem;
-            }
-
-            .hero-cta {
-                flex-direction: column;
-                align-items: center;
-            }
-
-            .cta-button {
-                width: 100%;
-                max-width: 300px;
-            }
-
-            nav ul {
-                gap: 1.5rem;
-                font-size: 0.95rem;
-            }
-
-            .projects-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .logos-grid {
-                grid-template-columns: 1fr;
-            }
-
-            h2 {
-                font-size: 2rem;
-            }
-
-            .about {
-                padding: 2rem;
-            }
-
-            .about-content {
-                flex-direction: column;
-                text-align: center;
-                gap: 2rem;
-            }
-
-            .about-image img {
-                width: 180px;
-                height: 180px;
-            }
-
-            .about p {
-                font-size: 1.05rem;
-            }
-
-            .skills {
-                justify-content: center;
-            }
-
-            .skill-tag {
-                font-size: 0.9rem;
-                padding: 0.7rem 1.2rem;
-            }
-
-            .contact-item {
-                flex-direction: column;
-                text-align: center;
-            }
-
-            .contact-details {
-                text-align: center;
-            }
-
-            .contact-container {
-                padding: 3rem 2rem;
-            }
-
-            .presentation-modal-content {
-                width: 95%;
-                max-height: 90vh;
-                padding: 1.5rem;
-            }
-
-            .presentation-modal-title {
-                font-size: 1.4rem;
-            }
-
-            .presentation-slides-container {
-                height: 400px;
-            }
-        }
-
-        @media (max-width: 480px) {
-            .about {
-                padding: 1.5rem;
-            }
-
-            .about-image img {
-                width: 150px;
-                height: 150px;
-                border: 3px solid #7d9b76;
-            }
-
-            .about p {
-                font-size: 1rem;
-                margin-bottom: 1rem;
-            }
-
-            .skill-tag {
-                font-size: 0.85rem;
-                padding: 0.6rem 1rem;
-            }
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ksusha Gotham, creative producer</title>
+<meta name="claude:search" content="Design portfolio of Ksusha (Ksenia) Gotham, a UX and graphic designer in Seattle. Case studies on a live music listings app, a job application tracker, university projects and a jazz interview archive. Light, warm white pages with phone screenshots and handwritten notes.">
+<meta name="description" content="Ksusha Gotham is a creative producer and designer in Seattle.">
+<style>
+/* light only, on purpose: warm white, coffee-dark ink, a little matcha. one column, left aligned */
+:root{--paper:#fbf9f4;--card:#fff;--ink:#241c0a;--soft:#6a6252;--line:#e8e3d6;--matcha:#7e9c4c;--tint:#eef1e2;color-scheme:light}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font:400 1.0625rem/1.6 Body,ui-monospace,monospace}
+h1,h2,h3{font-weight:700;line-height:1.12;letter-spacing:-.022em;text-wrap:balance}
+h2{font-size:1.7rem}h3{font-size:1.2rem}
+a{color:inherit;text-underline-offset:.2em;text-decoration-color:var(--matcha);text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--matcha);outline-offset:3px}
+img{max-width:100%;display:block;height:auto}
+.wrap{width:min(940px,100% - 40px);margin-inline:auto}
+p+p{margin-top:.9em}
+ul.plain{padding-left:1.15em}ul.plain li{margin:.35em 0}
+.btn{display:inline-block;padding:.6em 1.15em;border-radius:999px;background:var(--ink);color:var(--paper);font-weight:600;text-decoration:none}
+.btn:hover{background:#4a3c1c}
+.hand{font:600 1.35rem/1.1 Body,monospace;color:var(--soft)}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
 </head>
 <body>
-    <nav>
-        <ul>
-            <li><a href="#home">Home</a></li>
-            <li><a href="#projects">Projects</a></li>
-            <li><a href="#logos">Logos</a></li>
-            <li><a href="#about">About</a></li>
-            <li><a href="#contact">Contact</a></li>
-        </ul>
-    </nav>
+<style>
+.bar{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 24px;padding:22px 0}
+.bar a{text-decoration:none;font-weight:500}.bar a:hover{text-decoration:underline}
+.bar .name{font-weight:800}
+.bar nav{display:flex;gap:20px;color:var(--soft)}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:#fff;padding:8px 12px;z-index:9}
+</style>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar"><a class="name" href="#home">Ksusha Gotham</a><svg class="star" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3V37M5.3 11.5L34.7 28.5M34.7 11.5L5.3 28.5"/></svg><nav aria-label="Main"><a href="#work">Work</a><a href="#experience">Experience</a><a href="#jazz">Jazz</a><a href="#contact">Contact</a></nav></header>
+<main id="main">
+<div class="view-home"><style>
+.hero{display:grid;grid-template-columns:1fr 270px;gap:56px;align-items:center;padding:48px 0 24px}
+.hero h1{font-size:clamp(2.4rem,6vw,3.7rem);font-weight:800}
+.scribble{display:block;width:min(250px,70%);height:16px;margin:2px 0 20px}
+.hero p{max-width:31em;font-size:1.17rem}
+.links{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center;margin-top:26px}
+.me{transform:rotate(1.6deg);background:var(--card);padding:10px 10px 6px;border:1px solid var(--line);box-shadow:0 8px 22px -14px rgba(60,45,10,.4)}
+.me img{aspect-ratio:1;object-fit:cover}
+.me figcaption{text-align:center;padding-top:6px}
+@media(max-width:700px){.hero{grid-template-columns:1fr;gap:32px;padding-top:20px}.me{max-width:240px}}
+.sec{padding-top:80px}
+.sub{color:var(--soft);margin-top:4px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:24px}
+.card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;text-decoration:none;transition:border-color .15s}
+.card:hover{border-color:#b9b29e}.card:hover h3{text-decoration:underline;text-decoration-color:var(--matcha)}
+.card>div:last-child{padding:16px 18px 20px}
+.card p{color:var(--soft);font-size:.98rem;line-height:1.5;margin-top:6px}
+.pic{aspect-ratio:4/3;overflow:hidden;position:relative}
+.wide{grid-column:1/-1;display:grid;grid-template-columns:1.5fr 1fr;align-items:center}
+.wide>div:last-child{padding:28px}.wide h3{font-size:1.7rem}.wide p{font-size:1.05rem}
+.s-ton{background:var(--tint);display:flex;justify-content:center;gap:4%;padding-top:7%;aspect-ratio:16/11}
+.s-ton img{width:28%;align-self:flex-start;border-radius:14px;border:1px solid var(--line);box-shadow:0 10px 24px -14px rgba(60,45,10,.45)}
+.s-ton img:nth-child(2){margin-top:6%}
+.s-trk{background:#e9e5f5;padding:10% 0 0 10%}
+.s-trk img{width:100%;height:100%;object-fit:cover;object-position:left top;border-radius:8px 0 0 0}
+.cork{background:#ead9bd radial-gradient(rgba(120,85,40,.22) 1px,transparent 1.6px) 0 0/9px 9px;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:18px;align-content:center}
+.note{background:#fff;padding:6px 9px 10px;font:600 1.1rem/1.1 Body,monospace;box-shadow:0 3px 8px rgba(80,55,20,.18);transform:rotate(-2deg)}
+.note:nth-child(2){transform:rotate(2.5deg);background:#e3efd9}.note:nth-child(3){transform:rotate(1.5deg);background:#fdf0c4}.note:nth-child(4){transform:rotate(-1.5deg)}
+.sleeve{background:#f3ead8;display:flex;align-items:center;justify-content:flex-end}
+.sleeve i{width:80%;aspect-ratio:1;border-radius:50%;margin-right:-24%;background:radial-gradient(circle,#f3ead8 0 3%,#b9cc92 3.5% 30%,transparent 30.5%),repeating-radial-gradient(circle,#3a3022 0 3px,#4a3e2c 3px 6px)}
+.sleeve span{position:absolute;left:10%;font:700 2.1rem/.95 Body,monospace;transform:rotate(-4deg)}
+@media(max-width:760px){.cards{grid-template-columns:1fr}.wide{grid-template-columns:1fr}.wide>div:last-child{padding:16px 18px 20px}}
+.rows{margin-top:18px;border-top:1px solid var(--line)}
+.rows a{display:grid;grid-template-columns:120px 1fr;gap:18px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line);text-decoration:none}
+.rows a:hover h3{text-decoration:underline;text-decoration-color:var(--matcha)}
+.rows img{width:120px;height:80px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
+.rows p{color:var(--soft);line-height:1.45;font-size:.98rem}
+@media(max-width:500px){.rows a{grid-template-columns:84px 1fr;gap:14px}.rows img{width:84px;height:64px}}
+.logos{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:22px}
+.logos figure div{aspect-ratio:1;border-radius:12px;overflow:hidden;background:#fff;border:1px solid var(--line)}
+.logos img{width:100%;height:100%;object-fit:contain}
+.logos figcaption{font-size:.88rem;color:var(--soft);margin-top:6px;line-height:1.35}
+@media(max-width:700px){.logos{grid-template-columns:repeat(2,1fr)}}
+.about{max-width:38em}
+.about>p{margin-top:14px}
+.cv{list-style:none;margin-top:26px}
+.cv li{display:flex;justify-content:space-between;flex-wrap:wrap;gap:0 16px;padding:9px 0;border-bottom:1px solid var(--line)}
+.cv span{color:var(--soft);font-variant-numeric:tabular-nums}
+</style><style>
+.boards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:24px;align-items:start}
+.boards img,.prints img{width:100%;border-radius:10px;border:1px solid var(--line)}
+.boards img{aspect-ratio:1;object-fit:cover}
+.prints{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:24px;align-items:start}
+.prints img{aspect-ratio:3/4;object-fit:cover}
+.boards figcaption,.prints figcaption{font-size:.92rem;color:var(--soft);margin-top:8px;line-height:1.4}
+.solo{margin-top:24px;max-width:460px}.solo img{width:100%;border-radius:10px;border:1px solid var(--line)}.solo figcaption{font-size:.92rem;color:var(--soft);margin-top:8px}
+@media(max-width:700px){.boards{grid-template-columns:1fr}.prints{grid-template-columns:1fr 1fr}}
+</style><style>
+.records{display:grid;grid-template-columns:repeat(3,1fr);gap:34px 30px;margin-top:28px}
+.rec{text-decoration:none;display:block}
+.rec .art{position:relative;aspect-ratio:1;margin-right:26px}
+.rec .art:before{content:"";position:absolute;inset:5% -26px 5% auto;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,var(--d) 0 16%,#0000 16.5%),repeating-radial-gradient(circle,#211c18 0 2px,#39322b 2px 4px);transition:transform .35s}
+.rec img{position:absolute;inset:0;object-position:top;width:100%;height:100%;object-fit:cover;border-radius:4px;box-shadow:0 8px 22px #241c0a26;background:var(--bg,#1e1a18)}
+.rec:hover .art:before,.rec:focus-visible .art:before{transform:translateX(16px) rotate(50deg)}
+.rec h3{margin-top:14px}.rec p{color:var(--soft);font-size:.98rem;margin-top:4px;line-height:1.45}
+.stand{margin-top:8px;background:var(--tint);border-radius:18px;padding:28px}
+.pads{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}
+#band{border:0;font:inherit;font-weight:600;cursor:pointer}
+.pad{font:700 1.25rem Body,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-bottom:5px solid var(--matcha);border-radius:12px;padding:22px 4px;cursor:pointer;touch-action:manipulation}
+.pad.on{background:var(--ink);color:var(--paper);transform:translateY(3px);border-bottom-width:2px}
+.pad.now{outline:3px solid var(--matcha)}
+.case.jz{padding-bottom:56px}.jz h1{font-size:clamp(2.2rem,6vw,3.4rem);margin:22px 0 10px}.jz .lede{font-size:1.2rem;max-width:32em}
+.jz>h2{margin-top:44px;margin-bottom:8px}.jz>p{max-width:36em}
+.jfacts{display:flex;flex-wrap:wrap;gap:14px 48px;border-block:1px solid var(--line);padding:16px 0;margin-top:24px}.jfacts dt{color:var(--soft);font-size:.9rem}.jfacts dd{font-weight:600}
+.jfigs{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px;align-items:start}.jfigs .w{grid-column:1/-1;max-width:560px}
+.jfigs img,.jfigs video{width:100%;border-radius:10px;border:1px solid var(--line)}.jfigs figcaption{font-size:.92rem;color:var(--soft);margin-top:8px}
+.jz .jnext{margin-top:44px}
+@media(max-width:700px){.records{grid-template-columns:1fr;max-width:340px}.pads{grid-template-columns:1fr 1fr}.stand{padding:20px}}
+</style><style>
+.fresh{display:grid;grid-template-columns:1fr 1.07fr;gap:20px;margin-top:24px;align-items:start}
+.posters{display:grid;grid-template-columns:repeat(3,1fr);gap:28px 20px;margin-top:36px;align-items:start}
+.fresh img,.posters img{width:100%;border-radius:10px;border:1px solid var(--line)}
+.fresh figcaption,.posters figcaption{font-size:.92rem;color:var(--soft);margin-top:8px;line-height:1.4}
+.fresh figcaption.hand{font-size:1.35rem}
+@media(max-width:700px){.fresh{grid-template-columns:1fr}.posters{grid-template-columns:1fr 1fr;gap:20px 12px}}
+dialog{border:0;padding:12px;border-radius:14px;background:var(--paper);margin:auto;max-width:min(94vw,900px);max-height:94vh}
+dialog::backdrop{background:rgba(36,28,10,.6)}
+dialog img{max-height:calc(94vh - 90px);width:auto;margin:0 auto}
+dialog button{font:600 1rem Body,sans-serif;background:var(--ink);color:var(--paper);border:0;border-radius:999px;padding:.45em 1.1em;margin:10px auto 0;display:block;cursor:pointer}
+</style><style>
+#experience h3{margin-top:26px;font-size:1rem}
+.xp{list-style:none;padding:0;margin-top:6px}
+.xp li{display:grid;grid-template-columns:1fr auto;gap:4px 24px;padding:12px 0;border-bottom:1px solid var(--line)}
+.xp h4{font-size:1rem;font-weight:600;letter-spacing:-.01em;line-height:1.45}.xp p{color:var(--soft);font-size:.92rem}.xp span{color:var(--soft);font-size:.85rem;white-space:nowrap}
+@media(max-width:560px){.xp li{grid-template-columns:1fr}}
+</style>
 
-    <div class="hero" id="home">
-        <div class="leaf leaf1">🍃</div>
-        <div class="leaf leaf2">🌿</div>
-        <div class="leaf leaf3">🍂</div>
-        <div class="leaf leaf4">🌾</div>
-        <div class="leaf leaf5">🍃</div>
-        
-        <div class="hero-content">
-            <h1>Ksenia Gotham</h1>
-            <p class="subtitle">UX Designer & Creative Storyteller</p>
-            <p>Crafting meaningful experiences that blend beauty with purpose. From VR training platforms to mental health apps, I design with empathy and innovation at heart.</p>
-            <div class="hero-cta">
-                <a href="#projects" class="cta-button">View My Work</a>
-                <a href="#contact" class="cta-button secondary">Get In Touch</a>
-            </div>
-        </div>
+<div class="hero wrap">
+  <div class="lead">
+    <h1><span class="sr">Hi, I'm Ksusha.</span><span class="hi" aria-hidden="true">hi, i'm</span><span class="nm" aria-hidden="true">ksusha.</span></h1>
+    <p>I'm a creative producer and designer in Seattle. I work around live music: artwork for bands and nights, a list of what's playing, and writing that keeps musicians' stories. I also lead shifts at Starbucks and coach ultimate.</p>
+    <div class="links"><a class="btn" href="#work">See my work</a><a href="mailto:kseniagotham@gmail.com">kseniagotham@gmail.com</a></div>
+  </div>
+  <div class="side">
+    <img class="face" src="assets/me.webp" width="1000" height="644" alt="Ksusha in red light, shown on the screen of a silver digital camera">
+    <ul class="index" aria-label="Case studies"><li><a href="#tonight">Tonight</a></li><li><a href="#set-break">Set Break Archives</a></li><li><a href="#sam-harris">Sam Harris Band</a></li></ul>
+  </div>
+</div>
+<section class="wrap sec" id="what">
+  <h2>What I do</h2>
+  <ul class="xp"><li><div><h4>Bring artists and audiences together</h4><p><a href="#tonight">Tonight</a> is my prototype listing: musicians send in shows and a person checks each one.</p></div></li><li><div><h4>Give a band or a night its look</h4><p>Identity and merch for the <a href="#sam-harris">Sam Harris Band</a>, and lettering for <a href="#fresh-ears">Fresh Ears</a>.</p></div></li><li><div><h4>Tell the story, with consent</h4><p><a href="#set-break">Set Break Archives</a>: writing about live music, with a plain-language agreement for recorded conversations.</p></div></li><li><div><h4>Lead the people doing it</h4><p>A three-person team on <a href="#trackli">Trackli</a>, shifts at Starbucks and youth ultimate teams.</p></div></li></ul>
+</section>
+<section class="wrap show" id="showcase">
+  <h2>tonight</h2>
+  <p>my main project: a list of live music in seattle. finding shows meant digging through old instagram posts, so i made a simple list of what's on tonight.</p>
+  <a class="shots" href="#tonight" aria-label="Open the Tonight case study"><div class="pic s-ton"><img src="assets/t-home_light.jpg" alt=""><img src="assets/t-pole.jpg" alt=""><img src="assets/t-calendar.jpg" alt=""></div></a>
+  <div class="gh"><div class="gh-top"><h3>updates</h3><span>ksusha / tonight</span></div><ol><li class="done"><i aria-hidden="true"></i><div><h4>working prototype</h4><p>the list, the pole, the calendar and the form for musicians.</p></div><span>done</span></li><li class="open"><i aria-hidden="true"></i><div><h4>google sheets integration</h4><p>i'm connecting artist intake to google sheets, so details are collected securely and i can easily verify each show.</p></div><span>in progress</span></li><li class="open"><i aria-hidden="true"></i><div><h4>musician feedback</h4><p>a set of musicians volunteered after hearing about the idea, and i'm gathering their feedback on the prototype.</p></div><span>in progress</span></li></ol></div>
+  <p class="shownote">lineups in the screens come from real posters. dates are samples.</p>
+  <p><a class="btn" href="#tonight">read the case study</a></p>
+</section>
+<section class="wrap sec" id="work">
+  <h2>Work</h2>
+  <div class="cards">
+    <a class="card wide" href="#set-break"><div class="pic pix sb"><img src="assets/setbreak.png" alt="Pixel drawing of a record"></div><div><h3>Set Break Archives</h3><p>A living archive of musicians' stories that has grown into a blog about live music.</p></div></a>
+    
+    <a class="card" href="#trackli"><div class="pic pix"><img src="assets/trackli.png" alt=""></div><div><h3>Trackli</h3><p>A job application tracker. I led the design and mentored the team.</p></div></a>
+    <a class="card" href="#barista-buddy"><div class="pic pix"><img src="assets/board.png" alt="Pixel drawings of a cup, a cat and a heart on three cards"></div><div><h3>Barista Buddy</h3><p>A shared board for a coffee team. Still in progress.</p></div></a>
+    
+  </div>
+</section>
+
+<section class="wrap sec" id="experience">
+  <h2>Experience</h2>
+  <h3>Producing and design</h3>
+  <ul class="xp"><li><div><h4>Founder, <a href="#set-break">Set Break Archives</a></h4><p>A living archive and blog about live music.</p></div><span>Now</span></li><li><div><h4>Project Lead and UX Designer, Computing for All</h4><p>Led a three-person team building <a href="#trackli">Trackli</a>, a job application manager.</p></div><span>Jan 2024 to Sep 2025</span></li><li><div><h4>Freelance UX and brand designer</h4><p>Logos, posters and websites, much of it for <a href="#jazz">local jazz</a>.</p></div><span>2021 to now</span></li><li><div><h4>Software Engineering Intern, Smartsheet</h4></div><span>Summer 2022</span></li><li><div><h4>UX Design Intern, Smartsheet</h4></div><span>Summer 2021</span></li></ul>
+  <h3>Leading people</h3>
+  <ul class="xp"><li><div><h4>Shift Supervisor, Starbucks</h4><p>Also a barista trainer and Coffee Master.</p></div><span>Nov 2025 to now</span></li><li><div><h4>Ultimate coach</h4><p>Youth and high school teams.</p></div><span>2023 to now</span></li></ul>
+  <h3>Education</h3>
+  <ul class="xp"><li><div><h4>B.S. Computer Science, Western Washington University</h4><p>UX focus.</p></div><span>2025</span></li><li><div><h4>A.A. Design, South Seattle College</h4></div><span>2020</span></li></ul>
+  <p class="tools">I work in Figma, Miro, Adobe and React, and I speak English and Russian.</p>
+</section>
+
+<figure class="band"><img src="assets/band.png" alt="Pixel art of a ferry on dark water, from a photo I took and edited"><p class="tate" aria-hidden="true"><span>music</span><span>people</span><span>stories</span></p><figcaption>A ferry photo I took and edited, redrawn in pixels.</figcaption></figure>
+
+<section class="wrap sec" id="jazz">
+  <h2>Jazz work</h2>
+  <p class="sub">Case studies for a band and a night at The Royal Room.</p>
+  <div class="records">
+<a class="rec" href="#sam-harris" style="--d:#e8a23a;--bg:#1e1a18"><div class="art"><img src="assets/l-shb.jpg" alt=""></div><h3>Sam Harris Band</h3><p>Logo, animation, cap and poster.</p></a><a class="rec" href="#fresh-ears" style="--d:#2f56a6;--bg:#34356a"><div class="art"><img src="assets/p-fresh.jpg" alt=""></div><h3>Fresh Ears</h3><p>Lettering and a show flyer.</p></a>
+  </div>
+</section>
+
+<section class="wrap sec" id="posters">
+  <h2>Posters and lettering</h2>
+  <p class="sub">Tap to enlarge.</p>
+  
+  <div class="posters"><figure><a class="zoom" href="assets/p-quartet.jpg"><img src="assets/p-quartet.jpg" alt="Poster for the Colin Pulkrabek Quartet with yellow western lettering" loading="lazy"></a><figcaption>Colin Pulkrabek Quartet, Mermaid Lounge</figcaption></figure><figure><a class="zoom" href="assets/p-colin.jpg"><img src="assets/p-colin.jpg" alt="Poster for a jazz jam at the Mermaid Lounge hosted by Colin Pulkrabek" loading="lazy"></a><figcaption>Jazz jam at the Mermaid Lounge</figcaption></figure>
+<figure class=""><a class="zoom" href="assets/p-noah.jpg"><img src="assets/p-noah.jpg" alt="Brown and tan poster for live jazz with the Noah Brown Trio" loading="lazy"></a><figcaption>Noah Brown Trio, Sundays at Herb &amp; Bitter</figcaption></figure><figure class=""><a class="zoom" href="assets/p-nate.jpg"><img src="assets/p-nate.jpg" alt="Slate blue poster for the Nate Wuethrich Trio with a keyboard and drum kit" loading="lazy"></a><figcaption>Nate Wuethrich Trio at Jackson St Pizza Lounge</figcaption></figure><figure class=""><a class="zoom" href="assets/p-dream.jpg"><img src="assets/p-dream.jpg" alt="Dreamscapes concert poster with a blurred ferry on teal water" loading="lazy"></a><figcaption>Dreamscapes, concert poster for North Seattle College</figcaption></figure><figure class=""><a class="zoom" href="assets/p-program.jpg"><img src="assets/p-program.jpg" alt="Dreamscapes program listing the players, with drawings of gulls" loading="lazy"></a><figcaption>The program. I'm in the percussion section.</figcaption></figure>
+  </div>
+</section>
+
+<section class="wrap sec" id="logos">
+  <h2>Logos and merch</h2>
+  <div class="logos">
+    <figure><div style="background:#1f1a17"><video src="assets/l-shb.mp4" poster="assets/l-shb.jpg" muted loop playsinline autoplay aria-label="Animated Sam Harris Band logo" style="width:100%;height:100%;object-fit:cover"></video></div><figcaption>Sam Harris Band. Commissioned logo.</figcaption></figure>
+    <figure><div><img src="assets/l-denny.png" alt="Denny logo in blue with orbit rings"></div><figcaption>Denny middle school ultimate team.</figcaption></figure>
+    <figure><div><img src="assets/l-chaos.png" alt="Chaos logo in light blue with butterflies"></div><figcaption>Chaos college ultimate. Sun hoodies.</figcaption></figure>
+    <figure><div style="background:#1f1f1f"><img src="assets/l-shirt.jpg" alt="Shirt art of Kaiser Borsari Hall with a QR code"></div><figcaption>WWU computer science shirt. Contest winner.</figcaption></figure>
+  </div>
+</section>
+
+<section class="wrap sec" id="school">
+  <h2>From school</h2>
+  <p class="sub">Computer science at Western Washington University.</p>
+  <div class="rows">
+    <a href="#beebo"><img src="assets/b-title.jpg" alt=""><div><h3>Beebo</h3><p>A mental health companion app for neurodivergent users.</p></div></a>
+    <a href="#interviewr"><img src="assets/iv-room.jpg" alt=""><div><h3>InterViewR+</h3><p>Job interview practice in virtual reality. My senior research project.</p></div></a>
+    <a href="#classfinder"><img src="assets/c-search.jpg" alt="" style="object-position:bottom"><div><h3>ClassFinder</h3><p>What was hard about searching for classes, checked against ten usability heuristics.</p></div></a>
     </div>
+</section>
 
-       <section id="experience">
-        <h2>Work Experience</h2>
-        <div class="projects-grid">
-            <div class="project-card">
-                <h3>Computing for All</h3>
-                <p class="project-overview"><strong>UX Designer / Project Lead</strong><br>January 2024 - September 2025</p>
-                <p>Directed UX for Trackli, a job application management tool, guiding a 3-person team through research, design, and development.</p>
-            </div>
+</div>
+<!-- CASE STUDIES -->
+<style>
+.case{padding:28px 0 0}
+.case h1{font-size:clamp(2.3rem,6vw,3.4rem);font-weight:800;margin:22px 0 14px}
+.case .intro{font-size:1.3rem;line-height:1.45;max-width:32em}
+.facts{display:flex;flex-wrap:wrap;gap:18px 44px;margin:32px 0 8px;padding:18px 0;border-block:1px solid var(--line)}
+.facts dt{font-size:.9rem;color:var(--soft)}.facts dd{font-weight:600}
+.block{display:grid;grid-template-columns:200px minmax(0,42em);gap:12px 48px;margin-top:48px}
+.block h2{font-size:1.2rem}
+.figs{display:grid;gap:18px;margin-top:40px;align-items:start}
+.figs.two{grid-template-columns:1fr 1fr}.figs.four{grid-template-columns:repeat(4,1fr)}
+.figs img{border-radius:12px;border:1px solid var(--line);width:100%}
+.figs figcaption,.cap{font-size:.92rem;color:var(--soft);margin-top:8px}
+.next{margin-top:64px}
+@media(max-width:800px){.block{grid-template-columns:1fr}.figs.two{grid-template-columns:1fr}.figs.four{grid-template-columns:1fr 1fr}}
+</style>
 
-            <div class="project-card">
-                <h3>Smartsheet</h3>
-                <p class="project-overview"><strong>Software Engineering Intern</strong><br>June 2022 - September 2022</p>
-                <p>Built features for content preview using AWS services, strengthening skills in rapid prototyping and teamwork.</p>
-            </div>
+<article class="case wrap" id="tonight">
+  <a href="#work">Back to all work</a>
+  <h1>Tonight</h1>
+  <p class="intro">A list of live music in Seattle.</p>
+  <dl class="facts"><div><dt>My role</dt><dd>Product, design and build</dd></div><div><dt>Team</dt><dd>Solo</dd></div><div><dt>Year</dt><dd>2026</dd></div><div><dt>Live site</dt><dd><a href="https://tonightseattle.com" target="_blank" rel="noopener">tonightseattle.com</a></dd></div></dl>
+  <div class="gh"><div class="gh-top"><h2>updates</h2><span>ksusha / tonight</span></div><ol><li class="done"><i aria-hidden="true"></i><div><h4>working prototype</h4><p>the list, the pole, the calendar and the form for musicians.</p></div><span>done</span></li><li class="open"><i aria-hidden="true"></i><div><h4>google sheets integration</h4><p>i'm connecting artist intake to google sheets, so details are collected securely and i can easily verify each show.</p></div><span>in progress</span></li><li class="open"><i aria-hidden="true"></i><div><h4>musician feedback</h4><p>a set of musicians volunteered after hearing about the idea, and i'm gathering their feedback on the prototype.</p></div><span>in progress</span></li></ol></div>
+  <div class="figs four">
+    <figure><img src="assets/t-home_light.jpg" alt="Show list for tonight"><figcaption>Tonight's shows</figcaption></figure>
+    <figure><img src="assets/t-pole.jpg" alt="Telephone pole with blank posters"><figcaption>The pole, where gig posters go</figcaption></figure>
+    <figure><img src="assets/t-calendar.jpg" alt="Calendar with dots on show days"><figcaption>Calendar</figcaption></figure>
+    <figure><img src="assets/t-add.jpg" alt="Form for adding a show"><figcaption>Form for musicians</figcaption></figure>
+  </div>
+  <p class="cap">Screens are from the current prototype. Lineups come from real show posters, placed on sample dates. The live site may be an earlier version.</p>
+  <div class="block"><h2>The problem</h2><div><p>If you wanted to hear music on a given night, you were left with outdated Instagram posts and unhelpful searches. Musicians had no single, reliable place to say where they were playing.</p></div></div>
+  <div class="block"><h2>Who it's for</h2><div><p>People who want to go out, including people with flip phones or their first smartphone. That set the bar: very simple, with large text. It also has to work for the musicians and venues sending in shows.</p></div></div>
+  <div class="block"><h2>Key decisions</h2><div><ul class="plain">
+    <li>The first screen is tonight. Tomorrow and the weekend are one tap away.</li>
+    <li>Musicians send shows in a fixed format, and a person approves each one before it appears.</li>
+    <li>Listings name who is in the band, because people look for players by name.</li>
+    <li>I replaced a swipe feature with the pole, a place for posters that feels like walking past one on the street.</li>
+    <li>A light and a dark theme.</li></ul></div></div>
+  <div class="block"><h2>Iterations</h2><div><p>The look went from a flyer, to a flat black-and-white poster style, to softer shapes, to a cream and matcha palette, to a handbill, and finally to an app-style layout with a midnight and brass dark theme.</p><p>I dropped the paper texture and serif type along the way. Plainer type made the listings the focus.</p></div></div>
+  <div class="block"><h2>Next</h2><div><p>Finish the Google Sheets intake, so artist details arrive securely and each show is easy for me to verify. Then use what the volunteer musicians tell me to decide what changes. After that, hear from the people who go out to shows.</p></div></div>
+  <p class="next"><a class="btn" href="#trackli">Next: Trackli</a></p>
+</article>
 
-            <div class="project-card">
-                <h3>Smartsheet</h3>
-                <p class="project-overview"><strong>UX Design Intern</strong><br>June 2021 - September 2021</p>
-                <p>Researched design systems and created accessible redesigns while working alongside UX mentors.</p>
-            </div>
-        </div>
-    </section>
+<article class="case wrap" id="trackli">
+  <a href="#work">Back to all work</a>
+  <h1 class="sr">Trackli</h1>
+  <img class="introcard" src="assets/trackli.png" width="1280" height="960" alt="Pixel art title card for Trackli: four columns of application cards, ending in a checkmark">
+  <p class="intro">A job application manager that keeps the search, the tracking and the resume in one place.</p>
+  <dl class="facts"><div><dt>My role</dt><dd>UX designer, project lead and mentor</dd></div><div><dt>Organization</dt><dd>Computing for All</dd></div><div><dt>When</dt><dd>2024 to 2025</dd></div><div><dt>Design file</dt><dd><a href="https://www.figma.com/design/DvJtybdb9UUZzBcDQic21J/Trackli--CLean-?node-id=0-1" target="_blank" rel="noopener">Open in Figma</a></dd></div></dl>
+  <div class="figs"><figure><img src="assets/k-dash.jpg" alt="Trackli dashboard with application counts, weekly activity and a weekly goal"><figcaption>Dashboard: totals, this week's activity and a goal you set yourself</figcaption></figure></div>
+  <p class="cap">Screenshots on this page come from the team's code, filled with sample data.</p>
+  <div class="block"><h2>The problem</h2><div><p>Job hunting gets scattered across listings, spreadsheets and resume files. We designed for students looking for internships, recent graduates, career switchers and freelancers.</p></div></div>
+  <div class="block"><h2>What I did</h2><div><p>I directed UX and guided a three-person team through research, design and development. The product grew across more than one team, including a Computing for All summer cohort in 2025.</p></div></div>
+  <div class="block"><h2>What we designed</h2><div><ul class="plain">
+    <li>An application list with clear statuses, from saved through applied, interview and offer to closed.</li>
+    <li>A job board that asks "Did you apply?" after you follow a link, so tracking takes one tap.</li>
+    <li>A resume builder with suggestions and PDF export.</li>
+    <li>A dashboard that shows progress through the search.</li></ul></div></div>
+  <div class="figs two">
+    <figure><img src="assets/k-list.jpg" alt="List of applications with status labels"><figcaption>Applications list</figcaption></figure>
+    <figure><img src="assets/k-jobs.jpg" alt="Job board with filters and job cards"><figcaption>Job board with filters</figcaption></figure>
+    <figure><img src="assets/k-resume.jpg" alt="Resume builder form"><figcaption>Resume builder</figcaption></figure>
+    <figure><img src="assets/k-landing.jpg" alt="Trackli landing page in soft purple"><figcaption>Landing page</figcaption></figure>
+  </div>
+  <div class="block"><h2>Scope</h2><div><p>The team considered a motivational chatbot and searching the database in plain language. Both were set aside to protect the timeline and the core tracking experience.</p></div></div>
+  <div class="block"><h2>What I learned</h2><div><p>My first design was simple and good. Then feedback that it was too boring sent me experimenting, and I landed on something much worse close to the deadline.</p></div></div>
+  <p class="next"><a class="btn" href="#barista-buddy">Next: Barista Buddy</a></p>
+</article>
 
+<article class="case wrap" id="barista-buddy">
+  <a href="#work">Back to all work</a>
+  <h1>Barista Buddy</h1>
+  <p class="intro">A shared board for a coffee team's thank-yous, regulars' orders and cup drawings.</p>
+  <dl class="facts"><div><dt>My role</dt><dd>Concept, design and prototype</dd></div><div><dt>Status</dt><dd>In progress</dd></div></dl>
+  <p class="cap">An independent concept. It is not affiliated with or endorsed by Starbucks.</p>
+  <div class="block"><h2>The gap</h2><div><p>Official workplace tools handle transactions, formal messages and recognition programs. From my own shifts, I see nothing that holds the informal culture: the quick thank-you, the regular's usual, the drawing on a cup.</p></div></div>
+  <div class="block"><h2>The idea</h2><div><p>A freeform cork board rather than a feed. Cards can be dragged around, the board pans and zooms, filter chips narrow it down, and hearts let people respond. Posting includes a small doodle pad.</p></div></div>
+  <div class="block"><h2>Next</h2><div><p>Research with other baristas. So far the concept rests on my own experience.</p></div></div>
+  <p class="next"><a class="btn" href="#set-break">Next: Set Break Archives</a></p>
+</article>
 
+<article class="case wrap" id="set-break">
+  <a href="#work">Back to all work</a>
+  <h1>Set Break Archives</h1>
+  <p class="intro">A living archive of live music, started to keep musicians' stories. For now it is also where I write about the shows.</p>
+  <dl class="facts"><div><dt>My role</dt><dd>Founder, writer and designer</dd></div><div><dt>Home for now</dt><dd>Notion</dd></div><div><dt>Status</dt><dd>Ongoing</dd></div></dl>
+  <div class="block"><h2>Why I started it</h2><div><p>I spend a lot of time around local jazz. Musicians' stories rarely get written down, and I want them kept, in their own words.</p></div></div>
+  <div class="block"><h2>From archive to blog</h2><div><p>The original idea was archival. I plan to build Set Break its own website, but until I have time, it lives in Notion.</p><p>That temporary home changed what it became. It has turned into an impromptu blog about live music. My first post is about Chicago.</p></div></div>
+  <div class="block"><h2>Two things from one conversation</h2><div><p>For the archive, each recorded conversation is meant to become two things: an edited profile with stories, a photo and short audio clips, and a full recording kept so the history of the scene is preserved.</p></div></div>
+  <div class="block"><h2>Designing for trust</h2><div><p>People tell better stories when they know where the words will go. I drafted a plain-language participation agreement:</p><ul><li>Skip any question, pause or stop at any time.</li><li>See your profile before it goes live, with seven days to ask for changes.</li><li>Mark any story as off the record.</li><li>Ask for your profile to be edited or taken down.</li><li>Keep the rights to your words and your music.</li><li>Choose whether photos, video, audio and music clips are used. Anything left blank means no.</li></ul></div></div>
+  <div class="block"><h2>Next</h2><div><p>Keep writing, start recording conversations for the archive, and move it all to a website where the blog and the archive each have a clear place.</p></div></div>
+  <p class="next"><a class="btn" href="#beebo">Next: Beebo</a></p>
+</article>
 
-    <section id="projects">
-        <h2>Featured Projects</h2>
-        <div class="projects-grid">
-            <div class="project-card">
-                <h3>Trackli - Job Application Manager</h3>
-                <p class="project-overview">A comprehensive job tracking platform with AI-powered resume optimization. Built with React, MongoDB, and Gemini API to help students and job seekers organize their search journey.</p>
-                
-                <div class="project-links">
-                    <button onclick="openPresentation('trackli')" class="project-link">🎬 View Presentation</button>
-                    <button onclick="openFigma('trackli')" class="project-link">🎨 View Figma</button>
-                </div>
-                <div class="project-tags">
-                    <span class="project-tag">Full Stack</span>
-                    <span class="project-tag">AI/ML</span>
-                    <span class="project-tag">Data Visualization</span>
-                </div>
-            </div>
+<article class="case wrap" id="beebo">
+  <a href="#work">Back to all work</a>
+  <h1>Beebo</h1>
+  <p class="intro">A companion app that supports neurodivergent users with reflection, gratitude and calm.</p>
+  <dl class="facts"><div><dt>Team</dt><dd>Nate Pruitt, Ksenia Gotham, Chris Farrer</dd></div><div><dt>My part</dt><dd>Design, including hand-made graphics</dd></div><div><dt>Timeline</dt><dd>5 weeks of implementation</dd></div><div><dt>Built with</dt><dd>React Native, Expo, Spring Boot, MongoDB</dd></div></dl>
+  <div class="figs"><figure><img src="assets/b-title.jpg" alt="Beebo title art"></figure></div>
+  <div class="block"><h2>Need finding</h2><div><p>Our surveys showed people struggling with self-reflection, mood tracking and relaxing. Beebo answers with a journal that offers writing prompts and three islands: Feelings Forest, Gratitude Grove and Mindful Meadow.</p><p>Journal entries can only be edited the day they're written, because part of reflection is remembering things as they were.</p></div></div>
+  <div class="figs two">
+    <figure><img src="assets/b-evo.jpg" alt="Sketch and early renders of the mascot"><figcaption>Finding Beebo: sketch to 3D studies</figcaption></figure>
+    <figure><img src="assets/b-dash.jpg" alt="Prototype and built dashboard screens"><figcaption>Dashboard, prototype and build</figcaption></figure>
+    <figure><img src="assets/b-screens.jpg" alt="Mindful Meadow and Gratitude Grove screens"><figcaption>Mindful Meadow and Gratitude Grove</figcaption></figure>
+    <figure><img src="assets/b-islands.jpg" alt="Four early island designs"><figcaption>The first four islands</figcaption></figure>
+  </div>
+  <div class="block"><h2>Accessibility</h2><div><p>We considered button size and interaction methods in Figma, and checked color contrast with plugins and with the color filters on our own iPhones.</p></div></div>
+  <div class="block"><h2>Cuts and lessons</h2><div><p>We cut Creativity Cove for complexity and Habit Harbor because its prototype wasn't developed enough. We planned for four people and built with three, which taught me to do what matters first. Next would be accessibility settings and alt text.</p></div></div>
+  <p class="next"><a class="btn" href="#interviewr">Next: InterViewR+</a></p>
+</article>
 
-            <div class="project-card">
-                <h3>Beebo - Mental Health Companion</h3>
-                <p class="project-overview">A mindfulness and emotional regulation app supporting neurodiverse users through self-reflection and gratitude. Features AI-generated journaling prompts and a reward system with custom illustrations.</p>
-                
-                <div class="project-links">
-                    <button onclick="openPresentation('beebo')" class="project-link">🎬 View Presentation</button>
-                </div>
-                <div class="project-tags">
-                    <span class="project-tag">Mobile Design</span>
-                    <span class="project-tag">UX Research</span>
-                    <span class="project-tag">Illustration</span>
-                </div>
-            </div>
-            
-            <div class="project-card">
-                <h3>InterViewR+</h3>
-                <p class="project-overview">A virtual reality interview training platform revolutionizing practice with AI, eye-tracking, and biofeedback technology. Designed to enhance accessibility and learning outcomes for neurodiverse individuals.</p>
-                
-                <div class="project-links">
-                    <button onclick="openPresentation('interviewr')" class="project-link">📄 View Research Poster</button>
-                </div>
-                <div class="project-tags">
-                    <span class="project-tag">VR Design</span>
-                    <span class="project-tag">AI Integration</span>
-                    <span class="project-tag">Accessibility</span>
-                </div>
-            </div>
-        </div>
-    </section>
+<article class="case wrap" id="interviewr">
+  <a href="#work">Back to all work</a>
+  <h1>InterViewR+</h1>
+  <p class="intro">A virtual reality space to practice job interviews, designed with autistic people and people with social anxiety in mind.</p>
+  <dl class="facts"><div><dt>Authors</dt><dd>Ksenia Gotham and Hamza Magsi</dd></div><div><dt>Advisors</dt><dd>Dr. Sharmin, Dr. Ahmed, Dr. Deneke</dd></div><div><dt>Course</dt><dd>WWU senior research, winter 2025</dd></div></dl>
+  <div class="figs"><figure><img src="assets/iv-room.jpg" alt="Virtual interview room"><figcaption>The interview room</figcaption></figure></div>
+  <div class="block"><h2>Features</h2><div><ul class="plain">
+    <li>Eye tracking with a tutorial, gentle visual and audio cues and a confidence bar, to guide rather than drill.</li>
+    <li>Voice controls that read the intent behind what someone says.</li>
+    <li>Sensory-friendly rooms, alternatives to speaking and a predictable flow.</li></ul></div></div>
+  <div class="block"><h2>Next</h2><div><p>A version that tracks eyes with a phone, without a headset.</p></div></div>
+  <div class="figs"><figure><img src="assets/iv-poster.jpg" alt="Research poster covering voice controls, eye tracking and goals of InterViewR+"><figcaption>Research poster. <a href="assets/iv-poster.jpg" target="_blank" rel="noopener">Open full size</a></figcaption></figure></div>
+  <p class="next"><a class="btn" href="#classfinder">Next: ClassFinder</a></p>
+</article>
 
-    <section id="case-studies">
-        <h2>Case Studies</h2>
-        <div class="projects-grid">
-            <div class="project-card">
-                <h3>Spotify UX Analysis</h3>
-                <p class="project-overview">Identified critical Norman Door UX issue where users confuse the queue button with lyrics. Proposed design solutions to improve icon clarity and reduce user error.</p>
-                
-                <div class="project-links">
-                    <button onclick="openPresentation('spotify')" class="project-link">🎬 View Presentation</button>
-                </div>
-                <div class="project-tags">
-                    <span class="project-tag">Heuristic Analysis</span>
-                    <span class="project-tag">UX Audit</span>
-                </div>
-            </div>
+<article class="case wrap" id="classfinder">
+  <a href="#work">Back to all work</a>
+  <h1>ClassFinder evaluation</h1>
+  <p class="intro">I reviewed WWU's old course search against Nielsen's ten usability heuristics.</p>
+  <dl class="facts"><div><dt>Method</dt><dd>Heuristic evaluation</dd></div><div><dt>Type</dt><dd>Course assignment</dd></div></dl>
+  <div class="figs"><figure><img src="assets/c-search.jpg" alt="ClassFinder search form with several dense list boxes"><figcaption>The search form</figcaption></figure></div>
+  <div class="block"><h2>What failed</h2><div><ul class="plain">
+    <li>Dense text and unexplained abbreviations.</li><li>Selections were lost when you scrolled.</li><li>The error message was easy to miss.</li><li>You couldn't clear a single field or sort results.</li><li>It was easy to add the wrong course number.</li></ul></div></div>
+  <div class="block"><h2>What worked</h2><div><p>Good white space, visible selections, a reset button and an option to show only open sections.</p></div></div>
+  <div class="block"><h2>One fix</h2><div><p>Separate course rows more clearly, or ask for confirmation, so the wrong course number is harder to add.</p></div></div>
+  <div class="figs two"><figure><img src="assets/c-results.jpg" alt="Dense results table"><figcaption>Results page</figcaption></figure><figure><img src="assets/c-dated.jpg" alt="Term list showing 2003 and 2004"><figcaption>Terms from 2003 and 2004 still listed</figcaption></figure></div>
+  
+</article>
 
-            <div class="project-card">
-                <h3>WWU ClassFinder Redesign</h3>
-                <p class="project-overview">Comprehensive heuristic evaluation using Nielsen's 10 principles. Identified aesthetic, consistency, and visibility issues with concrete improvement recommendations.</p>
-                
-                <div class="project-links">
-                    <button onclick="openPresentation('wwu')" class="project-link">🎬 View Presentation</button>
-                </div>
-                <div class="project-tags">
-                    <span class="project-tag">User Research</span>
-                    <span class="project-tag">Redesign</span>
-                </div>
-            </div>
-        </div>
-    </section>
+<article class="case wrap jz" id="sam-harris" hidden>
+  <p><a href="#jazz">Back to all work</a></p>
+  <h1>Sam Harris Band</h1>
+  <p class="lede">A jazz and fusion band led by trombonist Sam Harris.</p>
+  <dl class="jfacts"><div><dt>What I did</dt><dd>Logo, motion, merch, gig poster, website</dd></div><div><dt>Where it lives</dt><dd>Posters, caps and the band's site</dd></div></dl>
+  <h2>The mark</h2>
+  <p>A trombonist sits against a strip of piano keys, next to tall wavy lettering and one gold spiral.</p>
+  <div class="jfigs"><figure class=w><a class="zoom" href="assets/l-shb.jpg"><img src="assets/l-shb.jpg" alt="Sam Harris Band logo on dark brown" loading="lazy"></a><figcaption>The commissioned logo</figcaption></figure></div>
+  <h2>Animation and cap</h2>
+  <p>The same drawing runs as a short animation and as white and gold embroidery on a cap.</p>
+  <div class="jfigs"><figure><video src="assets/l-shb.mp4" poster="assets/l-shb.jpg" muted loop playsinline controls aria-label="Animated Sam Harris Band logo"></video><figcaption>Animated logo</figcaption></figure><figure><a class="zoom" href="assets/l-hat.jpg"><img src="assets/l-hat.jpg" alt="Embroidered black cap" loading="lazy"></a><figcaption>Cap mockup</figcaption></figure></div>
+  <h2>Website</h2>
+  <p>I also built the band's website, on Sam's GoDaddy domain: <a href="https://samharrisband.com" target="_blank" rel="noopener">samharrisband.com</a></p>
+  <h2>Poster</h2>
+  <p>For a night of live jazz and sketching at Underbelly, the type is typewriter and marker pen, and the logo signs the corner.</p>
+  <div class="jfigs"><figure class=w><a class="zoom" href="assets/p-underbelly.jpg"><img src="assets/p-underbelly.jpg" alt="Live jazz and sketch hour poster" loading="lazy"></a><figcaption>Live jazz and sketch hour</figcaption></figure></div>
+  <h2>Birthday print</h2>
+  <p>A block print of Sam on trombone, carved and printed by hand.</p>
+  <div class="jfigs"><figure><a class="zoom" href="assets/k-sketch.jpg"><img src="assets/k-sketch.jpg" alt="Digital sketch of the print" loading="lazy"></a><figcaption>Sketch</figcaption></figure><figure><a class="zoom" href="assets/k-print.jpg"><img src="assets/k-print.jpg" alt="Carved block and finished print" loading="lazy"></a><figcaption>Print</figcaption></figure></div>
 
-    <section id="logos">
-        <h2>Logo Design</h2>
-        <div class="logos-grid">
-             <div class="logo-card">
-                <div class="logo-image">
-                    <img src="assets/Sam Harris (4).gif" alt="Abstract decorative design">
-                </div>
-                <h3>Sam Harris Band</h3>
-                <p>Commision for a local jazz band. Themes: modern, funky, jazzy.</p>
-            </div>
+  <p class="jnext"><a class="btn" href="#fresh-ears">Next: Fresh Ears</a></p>
+</article>
+<article class="case wrap jz" id="fresh-ears" hidden>
+  <p><a href="#jazz">Back to all work</a></p>
+  <h1>Fresh Ears</h1>
+  <p class="lede">A show flyer for The Royal Room, laid out as a dinner menu.</p>
+  <dl class="jfacts"><div><dt>What I did</dt><dd>Lettering and flyer</dd></div><div><dt>Where it lives</dt><dd>The Royal Room</dd></div></dl>
+  <h2>Sketches</h2>
+  <p>The name started in my sketchbook, written out again and again with different loops on the F and E.</p>
+  <div class="jfigs"><figure class=w><a class="zoom" href="assets/p-sketch.jpg"><img src="assets/p-sketch.jpg" alt="Sketchbook page of Fresh Ears lettering" loading="lazy"></a><figcaption>Sketchbook tries</figcaption></figure></div>
+  <h2>Flyer</h2>
+  <p>The two bands are the entrées, the players are listed like ingredients, and doors and ticket prices are the extras. It's blue on a cream card, set between a fork and a plate.</p>
+  <div class="jfigs"><figure class=w><a class="zoom" href="assets/p-fresh.jpg"><img src="assets/p-fresh.jpg" alt="Fresh Ears menu flyer" loading="lazy"></a><figcaption>The finished flyer</figcaption></figure></div>
 
-            <div class="logo-card">
-                <div class="logo-image">
-                    <img src="assets/denny.png" alt="Denny - Minimalist star logo">
-                </div>
-                <h3>Denny</h3>
-                <p>I designed this while coaching the Denny Middle School ultimate frisbee team. It features a custom dolphin and retro-inspired shapes to give the team a unique, spirited identity.</p>
-            </div>
+  
+</article>
+</main>
 
-            <div class="logo-card">
-                <div class="logo-image">
-                    <img src="assets/chaos.png" alt="Abstract decorative design">
-                </div>
-                <h3>Chaos</h3>
-                <p>Graphic for my college ultimate team's sun hoodies. The design features custom lettering, pixel-style butterflies, and stars, drawing from early 2000s aesthetics.</p>
-            </div>
-
-            <div class="logo-card">
-                <div class="logo-image">
-                    <img src="assets/sticker.png" alt="Teacups & Honey">
-                </div>
-                <h3>Teacups & Honey</h3>
-                <p>I designed this logo for a jazz group I played in. We printed stickers, but never got to share them due to COVID-19.</p>
-            </div>
-
-            <div class="logo-card">
-                <div class="logo-image">
-                    <img src="assets/shirt.png" alt="Design of Kaiser Borsari Hall building">
-                </div>
-                <h3>WWU Computer Science</h3>
-                <p>Winner of the T-Shirt design contest featuring the new Kaiser Borsari Hall, with a QR code linking to the official Computer Science Department website.</p>
-            </div>
-        </div>
-    </section>
-
-    <section id="about">
-        <h2>About Me</h2>
-        <div class="about">
-            <div class="about-content">
-                <div class="about-image">
-                    <img src="assets/pfp.jpg" alt="Ksenia Gotham">
-                </div>
-                <div class="about-text">
-                    <p>Hello! I'm Ksenia, a UX/UI designer passionate about creating accessible and meaningful digital experiences.</p>
-                    
-                    <p>My design philosophy centers on empathy, accessibility, and innovation. From developing VR training platforms to crafting mental health apps, I believe technology should enhance human connection and inclusivity, particularly for neurodiverse users.</p>
-                    
-                    <p>I specialize in user research, wireframing, prototyping, and full-stack design implementation. My work spans VR experiences, mobile applications, and web platforms—always with a focus on solving real problems for real people.</p>
-                </div>
-            </div>
-            
-            <div class="skills">
-                <span class="skill-tag">User Research</span>
-                <span class="skill-tag">Wireframing</span>
-                <span class="skill-tag">Prototyping</span>
-                <span class="skill-tag">Figma</span>
-                <span class="skill-tag">React</span>
-                <span class="skill-tag">VR Design</span>
-                <span class="skill-tag">Accessibility</span>
-                <span class="skill-tag">Heuristic Evaluation</span>
-                <span class="skill-tag">AI Integration</span>
-                <span class="skill-tag">Illustration</span>
-            </div>
-        </div>
-    </section>
-
-    <!-- CONTACT SECTION -->
-    <section id="contact">
-        <h2>Let's Connect</h2>
-        <div class="contact-container">
-            <p class="contact-intro">I'd love to hear from you! Whether you have a project in mind, want to collaborate, or just want to say hello, feel free to reach out.</p>
-            
-            <div class="contact-methods">
-                <div class="contact-item">
-                    <div class="contact-icon">✉️</div>
-                    <div class="contact-details">
-                        <div class="contact-label">Email</div>
-                        <a href="mailto:kseniagotham@gmail.com" class="contact-link">Send me an email</a>
-                    </div>
-                </div>
-                
-                <div class="contact-item">
-                    <div class="contact-icon">💼</div>
-                    <div class="contact-details">
-                        <div class="contact-label">LinkedIn</div>
-                        <a href="https://www.linkedin.com/in/ksenia-gotham/" target="_blank" class="contact-link">Connect with me</a>
-                    </div>
-                </div>
-
-                <div class="contact-item">
-                    <div class="contact-icon">📄</div>
-                    <div class="contact-details">
-                        <div class="contact-label">Resume</div>
-                        <button onclick="openResumeDownload()" class="contact-link" style="background: none; border: none; cursor: pointer; font-family: 'Georgia', serif;">Download my resume</button>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <div class="presentation-modal" id="resume-confirm-modal">
-        <div class="presentation-modal-content" style="height: auto; max-width: 600px;">
-            <button class="presentation-modal-close" onclick="closeResumeDownload()">&times;</button>
-            <h2 class="presentation-modal-title">Download Resume</h2>
-            <div style="padding: 2rem 0;">
-                <p style="font-size: 1.2rem; color: #5a4a3a; margin-bottom: 2rem; line-height: 1.6;">
-                    You're about to download Ksenia Gotham's resume. The PDF will be saved to your downloads folder.
-                </p>
-                <div style="display: flex; gap: 1rem; justify-content: center;">
-                    <button onclick="confirmResumeDownload()" class="project-link" style="padding: 1rem 2rem; font-size: 1.1rem;">
-                        📥 Download Resume
-                    </button>
-                    <button onclick="closeResumeDownload()" class="project-link" style="padding: 1rem 2rem; font-size: 1.1rem; background: #b8a88a;">
-                        Cancel
-                    </button>
-                </div>
-            </div>
-        </div>
-    </div>
-
-
-    <script>
-        // Resume download functions
-        function openResumeDownload() {
-            const modal = document.getElementById('resume-confirm-modal');
-            modal.classList.add('active');
-            document.body.style.overflow = 'hidden';
-        }
-
-        function confirmResumeDownload() {
-            // Replace 'assets/Ksenia_Gotham_Resume.pdf' with the actual path to your resume file
-            const link = document.createElement('a');
-            link.href = 'assets/kseniagothamresume.pdf';
-            link.download = 'Ksenia_Gotham_Resume.pdf';
-            document.body.appendChild(link);
-            link.click();
-            document.body.removeChild(link);
-            closeResumeDownload();
-        }
-
-        function closeResumeDownload() {
-            const modal = document.getElementById('resume-confirm-modal');
-            modal.classList.remove('active');
-            document.body.style.overflow = 'auto';
-        }
-
-        // Close resume confirm on outside click
-        document.getElementById('resume-confirm-modal').addEventListener('click', function(e) {
-            if (e.target === this) {
-                closeResumeDownload();
-            }
-        });
-
-        // Add this to the existing Escape key handler in your script
-        document.addEventListener('keydown', function(e) {
-            if (e.key === 'Escape') {
-                if (document.getElementById('resume-confirm-modal').classList.contains('active')) {
-                    closeResumeDownload();
-                }
-            }
-        });
-    </script>
-
-    <footer>
-        <p>&copy; 2025 Ksenia Gotham. Designed with care and inspired by nature.</p>
-    </footer>
-
-    <!-- Lightbox for logos -->
-    <div class="lightbox" id="lightbox">
-        <div class="lightbox-content">
-            <button class="lightbox-close" id="lightbox-close">&times;</button>
-            <img src="" alt="" class="lightbox-image" id="lightbox-img">
-            <div class="lightbox-caption" id="lightbox-caption"></div>
-        </div>
-    </div>
-
-    <!-- Presentation Modals -->
-    <div class="presentation-modal" id="spotify-modal">
-        <div class="presentation-modal-content">
-            <button class="presentation-modal-close" onclick="closePresentation('spotify')">&times;</button>
-            <h2 class="presentation-modal-title">Spotify Norman Door Analysis</h2>
-            <div class="presentation-slides-container">
-                <iframe id="spotify-slides" src="" 
-                        allowfullscreen="true" 
-                        mozallowfullscreen="true" 
-                        webkitallowfullscreen="true">
-                </iframe>
-            </div>
-            <div class="presentation-info">
-                <div class="project-details">
-                    <div class="project-section">
-                        <h4>🎯 Problem Identified</h4>
-                        <p>Users frequently click the queue icon expecting lyrics, creating frustration and breaking their listening flow. This "Norman Door" violates visibility and affordance principles.</p>
-                    </div>
-                    
-                    <div class="project-section">
-                        <h4>🔍 Research Method</h4>
-                        <p>Heuristic evaluation using Nielsen's usability principles, combined with user testing and competitive analysis of music streaming interfaces.</p>
-                    </div>
-                    
-                    <div class="project-section">
-                        <h4>💡 Proposed Solutions</h4>
-                        <ul>
-                            <li>Redesigned icon system with clearer visual metaphors</li>
-                            <li>Added contextual labels for first-time users</li>
-                            <li>Implemented tooltip micro-interactions</li>
-                            <li>Created A/B testing framework for validation</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <div class="presentation-modal" id="wwu-modal">
-        <div class="presentation-modal-content">
-            <button class="presentation-modal-close" onclick="closePresentation('wwu')">&times;</button>
-            <h2 class="presentation-modal-title">WWU ClassFinder Heuristic Evaluation</h2>
-            <div class="presentation-slides-container">
-                <iframe id="wwu-slides" src="" 
-                        allowfullscreen="true" 
-                        mozallowfullscreen="true" 
-                        webkitallowfullscreen="true">
-                </iframe>
-            </div>
-            <div class="presentation-info">
-                <div class="project-details">
-                    <div class="project-section">
-                        <h4>🎯 Problem</h4>
-                        <p>Western Washington University's course registration system frustrated students with poor visibility, inconsistent design patterns, and cluttered information architecture during peak registration periods.</p>
-                    </div>
-                    
-                    <div class="project-section">
-                        <h4>🔍 Evaluation Process</h4>
-                        <p>Systematic heuristic evaluation using Nielsen's 10 usability principles, supplemented by student interviews and task analysis during registration week.</p>
-                    </div>
-                    
-                    <div class="project-section">
-                        <h4>🚨 Key Issues Found</h4>
-                        <ul>
-                            <li><strong>Visibility:</strong> Critical course information buried in nested menus</li>
-                            <li><strong>Consistency:</strong> Inconsistent button styles and navigation patterns</li>
-                            <li><strong>Error Prevention:</strong> No warnings for schedule conflicts</li>
-                            <li><strong>Aesthetic:</strong> Outdated interface reduced trust and usability</li>
-                        </ul>
-                    </div>
-                    
-                    <div class="project-section">
-                        <h4>✨ Design Recommendations</h4>
-                        <ul>
-                            <li>Implemented visual hierarchy for course prerequisites and availability</li>
-                            <li>Created unified design system with consistent components</li>
-                            <li>Added real-time schedule conflict warnings</li>
-                            <li>Modernized interface with accessible color palette</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <div class="presentation-modal" id="beebo-modal">
-        <div class="presentation-modal-content">
-            <button class="presentation-modal-close" onclick="closePresentation('beebo')">&times;</button>
-            <h2 class="presentation-modal-title">Beebo - Mental Health Companion</h2>
-            <div class="presentation-slides-container">
-                <iframe id="beebo-slides" src="" 
-                        allowfullscreen="true" 
-                        mozallowfullscreen="true" 
-                        webkitallowfullscreen="true">
-                </iframe>
-            </div>
-            <div class="presentation-info">
-                <div class="project-details">
-                    <div class="project-section">
-                        <h4>🎯 Problem</h4>
-                        <p>Neurodiverse individuals, particularly those with ADHD and anxiety, struggle with consistent emotional regulation practices due to overwhelming interfaces and lack of engaging feedback.</p>
-                    </div>
-                    
-                    <div class="project-section">
-                        <h4>💡 Solution</h4>
-                        <p>Created a calming, gamified journaling experience with AI-powered prompts, progress visualization, and collectible rewards that celebrate small wins without overwhelming users.</p>
-                    </div>
-                    
-                    <div class="project-section">
-                        <h4>👤 My Role</h4>
-                        <p>UX Designer & Illustrator - User research with neurodiverse community, wireframing, prototyping, custom illustration, accessibility testing</p>
-                    </div>
-                    
-                    <div class="project-section">
-                        <h4>🛠️ Key Features</h4>
-                        <ul>
-                            <li>Gentle AI prompts for emotional check-ins and gratitude</li>
-                            <li>Low-stimulation interface with calming color palette</li>
-                            <li>Reward system with original character illustrations</li>
-                            <li>Progress tracking without pressure or streaks</li>
-                        </ul>
-                    </div>
-                    
-                    <div class="project-section">
-                        <h4>♿ Accessibility Focus</h4>
-                        <p>Designed with neurodiverse users at the center: reduced cognitive load, customizable sensory settings, and no anxiety-inducing timers or streaks.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <div class="presentation-modal" id="trackli-modal">
-        <div class="presentation-modal-content">
-            <button class="presentation-modal-close" onclick="closePresentation('trackli')">&times;</button>
-            <h2 class="presentation-modal-title">Trackli - Job Application Manager</h2>
-            <div class="presentation-slides-container">
-                <iframe id="trackli-slides" src="" 
-                        allowfullscreen="true" 
-                        mozallowfullscreen="true" 
-                        webkitallowfullscreen="true">
-                </iframe>
-            </div>
-            <div class="presentation-info">
-                <div class="project-details">
-                    <div class="project-section">
-                        <h4>🎯 Problem</h4>
-                        <p>College students and recent graduates struggle to manage multiple job applications, losing track of deadlines and opportunities in a chaotic process.</p>
-                    </div>
-                    
-                    <div class="project-section">
-                        <h4>💡 Solution</h4>
-                        <p>Designed an intuitive dashboard that centralizes application tracking, provides AI-powered resume tailoring, and visualizes job search progress through interactive analytics.</p>
-                    </div>
-                    
-                    <div class="project-section">
-                        <h4>👤 My Role</h4>
-                        <p>Lead UX/UI Designer & Full-Stack Developer - User research, wireframing, prototyping, visual design, and front-end implementation</p>
-                    </div>
-                    
-                    <div class="project-section">
-                        <h4>🛠️ Key Features</h4>
-                        <ul>
-                            <li>AI-powered resume optimization using Gemini API</li>
-                            <li>Visual data dashboard with application status tracking</li>
-                            <li>Deadline reminders and interview preparation tools</li>
-                            <li>Company research database integration</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <div class="presentation-modal" id="interviewr-modal">
-        <div class="presentation-modal-content">
-            <button class="presentation-modal-close" onclick="closePresentation('interviewr')">&times;</button>
-            <h2 class="presentation-modal-title">InterViewR+ - VR Interview Training Platform</h2>
-            <div class="presentation-slides-container" style="height: auto; padding: 2rem; background: white;">
-                <img id="interviewr-poster" src="assets/interviewr.png" alt="InterViewR+ Research Poster" 
-                     style="width: 100%; height: auto; cursor: zoom-in; border-radius: 10px;"
-                     onclick="openPosterZoom()">
-                <p style="text-align: center; color: #7d9b76; margin-top: 1rem; font-style: italic;">Click image to zoom</p>
-            </div>
-            <div class="presentation-info">
-                <div class="project-details">
-                    <div class="project-section">
-                        <h4>🎯 Problem</h4>
-                        <p>Traditional interview preparation lacks realistic practice environments and personalized feedback, particularly failing to support neurodiverse job seekers who need safe spaces to practice social interactions.</p>
-                    </div>
-                    
-                    <div class="project-section">
-                        <h4>💡 Solution</h4>
-                        <p>Designed an immersive VR training system that provides realistic interview scenarios with real-time AI coaching, biometric feedback, and customizable difficulty levels for inclusive learning.</p>
-                    </div>
-                    
-                    <div class="project-section">
-                        <h4>👤 My Role</h4>
-                        <p>VR UX Designer - User research, VR interaction design, accessibility consulting, usability testing with neurodiverse participants</p>
-                    </div>
-                    
-                    <div class="project-section">
-                        <h4>🛠️ Key Features</h4>
-                        <ul>
-                            <li>AI-powered interview scenarios with adaptive difficulty</li>
-                            <li>Eye-tracking and biofeedback for anxiety management</li>
-                            <li>Post-session analysis with actionable improvement tips</li>
-                            <li>Sensory customization for neurodiverse comfort</li>
-                        </ul>
-                    </div>
-                    
-                    <div class="project-section">
-                        <h4>🎓 Research Impact</h4>
-                        <p>Collaboration with Western Washington University Human-Computer Interaction Lab. Research findings explored how VR training can reduce interview anxiety for neurodiverse users.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Figma Confirmation Modal -->
-    <div class="presentation-modal" id="figma-confirm-modal">
-        <div class="presentation-modal-content" style="height: auto; max-width: 600px;">
-            <button class="presentation-modal-close" onclick="closeFigmaConfirm()">&times;</button>
-            <h2 class="presentation-modal-title">Open Figma Design</h2>
-            <div style="padding: 2rem 0;">
-                <p style="font-size: 1.2rem; color: #5a4a3a; margin-bottom: 2rem; line-height: 1.6;">
-                    You're about to open the interactive Figma design file in a new tab. You'll be able to explore the full design, prototypes, and components.
-                </p>
-                <div style="display: flex; gap: 1rem; justify-content: center;">
-                    <button onclick="confirmFigmaOpen()" class="project-link" style="padding: 1rem 2rem; font-size: 1.1rem;">
-                        ✓ Open Figma
-                    </button>
-                    <button onclick="closeFigmaConfirm()" class="project-link" style="padding: 1rem 2rem; font-size: 1.1rem; background: #b8a88a;">
-                        Cancel
-                    </button>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <script>
-        // Presentation URLs
-        const presentationUrls = {
-            spotify: 'https://docs.google.com/presentation/d/e/2PACX-1vSqvJoIGL2JAtwMox-eRDtLA2lSQoz-fAgtoWiE2tBE3Rfl_0tduJ5HlexF5rIztJAUvz_-jVXhNC0v/embed?start=false&loop=false&delayms=3000',
-            wwu: 'https://docs.google.com/presentation/d/e/2PACX-1vRzlco1t7okRJuFzoFxrDy5cO446L_C5r2aI5OGz-5nYLjHUpN27C6l8NF7_UYl-x8RFbDvOrM_HHhs/embed?start=false&loop=false&delayms=3000',
-            beebo: 'https://docs.google.com/presentation/d/e/2PACX-1vRJW9tIJkUzBurOK3UnpNUSd5hVKgsmrFo-1EqjojtNL3XVkfcxXT0f5n-EZj1oS_Fpej-JqYgy0FWS/embed?start=false&loop=false&delayms=3000',
-            trackli: 'https://www.canva.com/design/DAGv487XYto/V41SSPvRDGRuTidpFl2F0Q/view?embed'
-        };
-
-        // Figma URLs
-        const figmaUrls = {
-            trackli: 'https://www.figma.com/design/DvJtybdb9UUZzBcDQic21J/Trackli--CLean-?node-id=0-1&t=r2iKRsNBlVXFjpW8-1'
-        };
-
-        let currentFigmaUrl = '';
-
-        // Open poster zoom in lightbox
-        function openPosterZoom() {
-            const lightbox = document.getElementById('lightbox');
-            const lightboxImg = document.getElementById('lightbox-img');
-            const lightboxCaption = document.getElementById('lightbox-caption');
-            
-            lightboxImg.src = document.getElementById('interviewr-poster').src;
-            lightboxImg.alt = 'InterViewR+ Research Poster';
-            lightboxCaption.textContent = 'InterViewR+ Research Poster - Click outside to close';
-            
-            lightbox.classList.add('active');
-            document.body.style.overflow = 'hidden';
-        }
-
-        // Open Figma confirmation
-        function openFigma(project) {
-            currentFigmaUrl = figmaUrls[project];
-            const modal = document.getElementById('figma-confirm-modal');
-            modal.classList.add('active');
-            document.body.style.overflow = 'hidden';
-        }
-
-        // Confirm and open Figma in new tab
-        function confirmFigmaOpen() {
-            window.open(currentFigmaUrl, '_blank');
-            closeFigmaConfirm();
-        }
-
-        // Close Figma confirmation
-        function closeFigmaConfirm() {
-            const modal = document.getElementById('figma-confirm-modal');
-            modal.classList.remove('active');
-            document.body.style.overflow = 'auto';
-            currentFigmaUrl = '';
-        }
-
-        // Open presentation modal
-        function openPresentation(type) {
-            const modal = document.getElementById(`${type}-modal`);
-            
-            // For presentations with iframes, load the content
-            const iframe = document.getElementById(`${type}-slides`);
-            if (iframe && presentationUrls[type]) {
-                iframe.src = presentationUrls[type];
-            }
-            
-            modal.classList.add('active');
-            document.body.style.overflow = 'hidden';
-        }
-
-        // Close presentation modal
-        function closePresentation(type) {
-            const modal = document.getElementById(`${type}-modal`);
-            const iframe = document.getElementById(`${type}-slides`);
-            
-            modal.classList.remove('active');
-            document.body.style.overflow = 'auto';
-            // Stop the iframe to save resources
-            iframe.src = '';
-        }
-
-        // Close presentation modals on outside click
-        document.querySelectorAll('.presentation-modal').forEach(modal => {
-            modal.addEventListener('click', function(e) {
-                if (e.target === modal) {
-                    const type = modal.id.replace('-modal', '');
-                    closePresentation(type);
-                }
-            });
-        });
-
-        // Close presentation modals on Escape key
-        document.addEventListener('keydown', function(e) {
-            if (e.key === 'Escape') {
-                document.querySelectorAll('.presentation-modal.active').forEach(modal => {
-                    const type = modal.id.replace('-modal', '');
-                    if (modal.id === 'figma-confirm-modal') {
-                        closeFigmaConfirm();
-                    } else {
-                        closePresentation(type);
-                    }
-                });
-            }
-        });
-
-        // Close Figma confirm on outside click
-        document.getElementById('figma-confirm-modal').addEventListener('click', function(e) {
-            if (e.target === this) {
-                closeFigmaConfirm();
-            }
-        });
-
-        // Get lightbox elements
-        const lightbox = document.getElementById('lightbox');
-        const lightboxImg = document.getElementById('lightbox-img');
-        const lightboxCaption = document.getElementById('lightbox-caption');
-        const lightboxClose = document.getElementById('lightbox-close');
-
-        // Smooth scrolling
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    target.scrollIntoView({
-                        behavior: 'smooth',
-                        block: 'start'
-                    });
-                }
-            });
-        });
-
-        // Logo image click handler
-        document.querySelectorAll('.logo-image img').forEach(img => {
-            img.addEventListener('click', function() {
-                // Open lightbox with the clicked image
-                lightbox.classList.add('active');
-                lightboxImg.src = this.src;
-                lightboxImg.alt = this.alt;
-                
-                // Get caption from the logo card
-                const logoCard = this.closest('.logo-card');
-                const title = logoCard.querySelector('h3').textContent;
-                lightboxCaption.textContent = title;
-                
-                document.body.style.overflow = 'hidden';
-            });
-        });
-
-        // Close lightbox when clicking the close button
-        lightboxClose.addEventListener('click', function() {
-            lightbox.classList.remove('active');
-            document.body.style.overflow = 'auto';
-        });
-
-        // Close lightbox when clicking outside the image
-        lightbox.addEventListener('click', function(e) {
-            if (e.target === lightbox) {
-                lightbox.classList.remove('active');
-                document.body.style.overflow = 'auto';
-            }
-        });
-
-        // Close lightbox with Escape key
-        document.addEventListener('keydown', function(e) {
-            if (e.key === 'Escape' && lightbox.classList.contains('active')) {
-                lightbox.classList.remove('active');
-                document.body.style.overflow = 'auto';
-            }
-        });
-
-        // Add parallax effect to floating leaves
-        window.addEventListener('scroll', function() {
-            const leaves = document.querySelectorAll('.leaf');
-            const scrolled = window.pageYOffset;
-            
-            leaves.forEach((leaf, index) => {
-                const speed = 0.5 + (index * 0.15);
-                leaf.style.transform = `translateY(${scrolled * speed}px) rotate(${scrolled * 0.1}deg)`;
-            });
-        });
-    </script>
+<style>
+footer{margin-top:96px;padding:40px 0 56px;border-top:1px solid var(--line)}
+footer .l{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:10px}
+</style>
+<footer id="contact"><div class="wrap"><h2>Contact</h2><p class="l"><a href="mailto:kseniagotham@gmail.com">kseniagotham@gmail.com</a><a href="https://www.linkedin.com/in/ksenia-gotham/" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/ksushiroll" target="_blank" rel="noopener">GitHub</a></p></div></footer>
+<dialog id="big" aria-label="Larger view"><img id="bigimg" src="data:image/gif;base64,R0lGODlhAQABAIAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==" alt=""><form method="dialog"><button>Close</button></form></dialog>
+<script>
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.querySelectorAll('video').forEach(function(v){v.removeAttribute('autoplay');v.pause();});
+(function(){var d=document.getElementById('big'),i=document.getElementById('bigimg');if(!d.showModal)return;
+document.addEventListener('click',function(e){var a=e.target.closest('a.zoom');if(a){e.preventDefault();var p=a.querySelector('img');i.src=a.getAttribute('href');i.alt=p.alt;d.showModal();}else if(e.target===d)d.close();});
+addEventListener('hashchange',function(){if(d.open)d.close();});})();
+</script>
+<script>
+(function(){
+  var cases=[].slice.call(document.querySelectorAll('article.case'));
+  var home=[].slice.call(document.querySelectorAll('.view-home'));
+  function route(){
+    var id=location.hash.slice(1), cur=null;
+    cases.forEach(function(c){var on=c.id===id;c.hidden=!on;if(on)cur=c;});
+    home.forEach(function(h){h.hidden=!!cur;});
+    document.title=cur?cur.querySelector('h1').textContent+', Ksusha Gotham':'Ksusha Gotham, designer';
+    var t=!cur&&id&&id!=='home'&&document.getElementById(id);
+    if(t)t.scrollIntoView({behavior:'instant'});else window.scrollTo({top:0,behavior:'instant'});
+  }
+  addEventListener('hashchange',route);route();
+})();
+</script>
+<style>
+:root{--paper:#f4f0e6;--card:#faf8f1;--ink:#0e0d0b;--soft:#5d594f;--line:#cfc9ba;--matcha:#c4512f;--tint:#ebe6d8;--dot:"ROND" 100}
+body{font-size:.98rem;line-height:1.7;letter-spacing:-.005em}
+h1,h2,.hi{font-family:Helvetica,Arial,sans-serif;font-weight:700;letter-spacing:-.01em;line-height:1.1}
+h2{font-size:2.1rem}h3{font-weight:600;letter-spacing:-.01em}
+.tick{display:block;width:100%;overflow:hidden;white-space:nowrap;border:0;border-bottom:2px solid var(--ink);background:none;color:var(--ink);font:400 .8rem/2.6 Body,monospace;letter-spacing:.14em;text-transform:uppercase;text-align:left;cursor:pointer}
+.tick span{display:inline-block;animation:run 40s linear infinite}.tick.stop span{animation-play-state:paused}
+@keyframes run{to{transform:translateX(-50%)}}
+.bar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px 16px;padding:16px 20px;border-bottom:2px solid var(--ink);margin:0}
+.bar .star{width:38px;height:38px;fill:none;stroke:var(--ink);stroke-width:5;stroke-linecap:round}
+.bar nav{justify-content:flex-end;color:var(--ink);text-transform:uppercase;font-size:.8rem;letter-spacing:.06em}
+.hero{display:block;text-align:center;padding:36px 0 8px}
+.hero h1{font-size:1rem}.hi{display:block;font-size:clamp(2rem,8vw,3.6rem)}
+.hero h1 img{width:min(560px,94%);margin:6px auto 0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.hero p{margin:0 auto;max-width:36em;font-size:1rem}
+.hero .links{justify-content:center;margin-top:20px}
+.map{position:relative;height:270px;max-width:760px;margin:18px auto 22px}
+.map svg{position:absolute;inset:0;width:100%;height:100%}.map path{fill:none;stroke:var(--line);stroke-width:1.5;vector-effect:non-scaling-stroke}
+.node{position:absolute;transform:translateY(-50%);background:var(--paper);border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:.8rem;text-decoration:none}
+.node:hover{border-color:var(--ink);background:#fff}
+.n1,.n4,.n5{}
+.n1{left:2%;top:16%}.n2{left:2%;top:50%}.n3{left:2%;top:84%}.n4{right:2%;top:16%}.n5{right:2%;top:50%}.n6{right:2%;top:84%}
+.core{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:150px;height:150px;padding:12px;border-radius:26px;background:var(--tint);border:1px solid var(--line)}
+.core img{width:100%;height:100%;object-fit:cover;border-radius:16px}
+.btn{border-radius:10px;font-weight:600;padding:7px 18px 7px 7px;display:inline-flex;align-items:center;gap:12px;background:var(--ink)}
+.btn:before{content:"";width:30px;height:30px;border-radius:7px;background:var(--matcha) radial-gradient(circle,#fff 1.4px,#0000 2px) 0 0/6px 6px}
+.btn:hover{background:#2c2923}
+#band:before{background-color:var(--matcha)}
+.hand{font:400 .85rem/1.5 Body,monospace}
+.links{align-items:center}
+.sec{border-top:2px solid var(--ink);padding-top:30px}
+.records .rec img,.records .art img{border-radius:2px}
+@media(max-width:560px){.bar{grid-template-columns:auto 1fr;}.bar .star{justify-self:end}.bar nav{grid-column:1/-1;justify-content:space-between}
+.core{width:112px;height:112px;padding:8px}.map{height:230px}.node{padding:5px 9px;font-size:.74rem}h2{font-size:1.8rem}}
+@media(prefers-reduced-motion:reduce){.tick span{animation:none}}
+</style>
+<style>
+.nm{display:block;font:700 clamp(3.6rem,19vw,8.5rem)/1 Helvetica,Arial,sans-serif;letter-spacing:-.03em;margin-top:6px;white-space:nowrap}
+.bar .star{stroke-linecap:butt;stroke-width:5}
+</style>
+<style>
+.hero{padding-top:32px;padding-bottom:40px}
+.face{width:128px;height:128px;object-fit:cover;border-radius:20px;margin:20px auto}
+.bar{grid-template-columns:auto 1fr;column-gap:12px}.bar .star{width:26px;height:26px;justify-self:start}
+.bar nav{grid-column:auto;justify-self:end}
+.bar nav a,.bar .name,footer a,.links a:not(.btn){display:inline-block;padding:11px 4px}
+.bar{padding-block:6px;grid-template-columns:auto auto 1fr}
+@media(max-width:700px){.bar{grid-template-columns:auto 1fr}.bar nav{grid-column:1/-1;justify-self:stretch;justify-content:space-between}}
+.tools{margin-top:18px;padding-bottom:28px;color:var(--soft);font-size:.92rem}
+.pad:focus-visible,#band:focus-visible{outline:3px solid var(--ink)}
+@media(prefers-reduced-motion:reduce){.rec .art:before{transition:none}}
+</style>
+<style>/* lighter type */
+body,body *{font-weight:400!important}
+body h1,body h2,body .hi,body .nm{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:300!important}
+</style>
+<style>/* small mono capitals */
+@font-face{font-family:Mono2;src:url(assets/mono.woff2) format("woff2");font-weight:400;font-display:swap}
+html{font-size:16px}
+body,body *{font-family:Mono2,ui-monospace,Menlo,monospace!important;font-weight:400!important;font-style:normal!important;text-transform:uppercase!important;letter-spacing:.03em!important}
+body{font-size:13px!important;line-height:1.7}
+body p,body li,body li *,body a,body button,body figcaption,body dt,body dd,body label{font-size:13px!important}
+body h1{font-size:1.7rem!important}body h2{font-size:1.25rem!important}body h3,body h4{font-size:1rem!important}
+body .hi{font-size:1rem!important}body .nm{font-size:clamp(2.4rem,11vw,4rem)!important;letter-spacing:.12em!important}
+.case p,.case li{line-height:1.8}
+/* chord names change meaning in capitals */
+body .pad,body .pad *{text-transform:none!important}
+</style>
+<style>/* quiet japanese layout: stone paper, one vermilion, open space */
+@font-face{font-family:Head;src:url(assets/head.woff2) format("woff2");font-display:swap}
+:root{--paper:#e5dfd4;--card:#e5dfd4;--ink:#2a2420;--soft:#5f564d;--line:#bfb6a8;--matcha:#b53522;--tint:#dcd5c8}
+html,body{background:var(--paper)}
+body p,body li p,body figcaption,body dd{text-transform:none!important;letter-spacing:0!important}
+body h1,body h2,body .nm{font-family:Head,"Helvetica Neue",sans-serif!important;text-transform:lowercase!important;color:var(--matcha);letter-spacing:-.01em!important;line-height:1.15}
+body h1{font-size:clamp(2rem,8vw,3.2rem)!important}body h2{font-size:clamp(1.7rem,6.5vw,2.6rem)!important;margin-bottom:18px}
+body .nm{font-size:clamp(3rem,13vw,6rem)!important;display:block}
+body .hi{font-family:Mono2,monospace!important;display:block;margin-bottom:6px}
+.bar{border-bottom:1px solid var(--line)}
+.star{display:none}
+.bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center}
+@media(max-width:700px){.bar nav{width:100%;display:flex;justify-content:space-between}}
+.bar .name::before{content:"";display:inline-block;width:11px;height:11px;border-radius:50%;background:var(--matcha);margin-right:10px}
+.sec{padding-top:128px;border:0!important}
+.hero{display:grid;grid-template-columns:1.4fr 1fr;gap:64px;align-items:end;padding-top:96px;padding-bottom:96px;border:0!important;text-align:left}
+.hero .lead p{max-width:30em;margin:28px 0 0}
+.hero .links{justify-content:flex-start;margin-top:28px}
+.hero .btn{background:none;color:var(--matcha);border:1px solid var(--matcha);border-radius:0;padding:12px 28px}
+.hero .btn::before{display:none}.hero .btn::after{content:" \2192";margin-left:14px}
+.face{width:128px;height:128px;border-radius:50%;margin:0 0 36px auto;display:block}
+.index{list-style:none;padding:0;margin:0}
+.index a{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid var(--line);text-decoration:none}
+.index a::after{content:"\2197";color:var(--matcha);font-size:20px}
+.band{position:relative;margin:0;background:#a63a2a}
+.band img{width:100%;height:clamp(320px,42vw,520px);object-fit:cover;object-position:72% 50%;image-rendering:pixelated;display:block}
+.tate{position:absolute;left:8%;top:40px;display:flex;gap:28px;margin:0}
+.tate span{writing-mode:vertical-rl;text-orientation:upright;color:#fff3e6;letter-spacing:.3em}
+.band figcaption{position:absolute;left:0;right:0;bottom:0;background:#8f3023;color:#fff3e6;padding:12px 8%}
+.card,.stand,.logos figure div,.boards img,.prints img,.posters img,.jfigs img,.jfigs video,.pad,.btn,.rows img,.rec img{border-radius:0!important;box-shadow:none!important}
+.card{background:none;border:0;border-top:1px solid var(--line)}
+.card>div:last-child{padding:18px 0 8px}
+.s-trk,.cork,.sleeve,.s-ton{background:var(--tint)}
+.note{box-shadow:none;transform:none!important}
+@media(max-width:700px){.hero{grid-template-columns:1fr;gap:56px;padding-top:56px;padding-bottom:64px}.face{margin:0 0 24px}.band img{object-position:22% 50%}.tate{left:6%}.bar nav{grid-column:1/-1!important}.sec{padding-top:88px}.tate{left:7%;gap:18px}}
+</style>
+<style>.tate{top:auto;bottom:72px;left:auto!important;right:8%}@media(max-width:700px){.tate span{letter-spacing:.15em}}</style>
+<style>.pix img{width:100%;height:100%;object-fit:cover;image-rendering:pixelated;display:block}</style>
+<style>.sb{aspect-ratio:16/11}@media(min-width:761px){.card.wide>div:last-child{padding:28px 0 28px 32px}}.case .block ul{padding-left:18px;margin-top:10px}.case .block p+p{margin-top:12px}</style>
+<style>.face{width:100%;max-width:400px;height:auto;border-radius:0;margin:0 0 36px auto;filter:drop-shadow(0 14px 18px rgba(42,36,32,.25))}@media(max-width:700px){.face{margin:0 auto 32px}}</style>
+<style>
+@font-face{font-family:Text;src:url(assets/text.woff2) format("woff2");font-weight:400;font-display:swap}
+body main p:not(.say):not(.tate):not(.l):not(.tools),body main .case p,body main figcaption,body main dd{font-family:Text,system-ui,sans-serif!important;text-transform:uppercase!important;text-align:justify;hyphens:none;letter-spacing:0!important;font-size:.8rem!important;line-height:1.5!important;max-width:34em}
+body main p a{font-family:inherit!important;font-size:inherit!important}
+body main .band figcaption{max-width:none;text-align:left}
+body main p.tools{font-family:Text,system-ui,sans-serif!important;text-transform:uppercase!important;font-size:.8rem!important}
+</style>
+<style>html body,html body *,html body main p:not(.say):not(.tate):not(.l):not(.tools),html body *::before,html body *::after,html body main p,html body main .case p,html body main figcaption,html body main dd,html body main p.tools{text-transform:lowercase!important}</style>
+<style>
+.show{padding-block:96px}
+.show>h2{margin-bottom:40px!important}
+body .show .btn{background:none;color:var(--matcha);border:1px solid var(--matcha);border-radius:0;padding:12px 28px}
+body .show .btn::before{display:none}
+.show>h2{font-size:clamp(3.2rem,13vw,8rem)!important;line-height:1!important}
+.show .shots{display:block;margin:28px 0;text-decoration:none}
+.show .s-ton{aspect-ratio:auto;padding:5% 4% 0;overflow:hidden;max-height:600px}
+.show .shownote{margin-block:14px 20px;color:var(--soft)}
+.gh{border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-block:24px}
+.gh-top{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px 16px;background:var(--tint);border-bottom:1px solid var(--line)}
+body .gh-top h2,body .gh-top h3{font-family:Mono2,monospace!important;font-size:.95rem!important;color:var(--ink)!important;margin:0!important}
+.gh-top span{font-size:.8rem;color:var(--soft)}
+.gh ol{list-style:none;margin:0;padding:0}
+.gh li{position:relative;display:grid;grid-template-columns:16px 1fr auto;gap:2px 12px;align-items:start;padding:16px}
+.gh li:not(:last-child)::after{content:"";position:absolute;left:23.5px;top:36px;bottom:-14px;width:1px;background:var(--line)}
+.gh i{width:16px;height:16px;border-radius:50%;border:2px solid var(--matcha);margin-top:3px;background:radial-gradient(circle,var(--matcha) 0 2.5px,transparent 3px)}
+.gh .done i{background:var(--matcha)}
+.gh h4{font-size:.92rem;margin:0 0 4px}
+.gh li p{margin:0}
+.gh li>span{font-size:.72rem;border:1px solid var(--matcha);color:var(--matcha);border-radius:99px;padding:2px 9px;white-space:nowrap}
+.gh .done>span{background:var(--matcha);color:var(--paper)}
+@media(max-width:560px){.gh li{grid-template-columns:16px 1fr}.gh li>span{grid-column:2;justify-self:start;margin-top:8px}}
+</style>
+<style>.introcard{display:block;width:100%;max-width:560px;height:auto;image-rendering:pixelated;margin-block:20px}</style>
+<style>[hidden]{display:none!important}</style>
 </body>
 </html>
